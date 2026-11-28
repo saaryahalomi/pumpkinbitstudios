@@ -99,6 +99,15 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:
 .tag.hot{background:var(--orange);color:#1b0d05;border-color:var(--orange)}
 .soonbtn{opacity:.7;cursor:default}
 .soonbtn:hover{transform:none;border-color:#555}
+.vwrap{position:relative;width:min(100%,340px)}
+.vwrap video{width:100%}
+.vplay{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer;border-radius:26px;display:grid;place-items:center;padding:0}
+.vplay span{width:76px;height:76px;border-radius:50%;background:rgba(20,11,34,.72);border:3px solid var(--orange);box-shadow:0 0 30px rgba(255,138,31,.5);display:grid;place-items:center;transition:transform .15s}
+.vplay span::after{content:"";margin-left:6px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent var(--orange2)}
+.vplay:hover span,.vplay:focus-visible span{transform:scale(1.1)}
+.vplay:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.vhint{margin:12px 0 0;text-align:center;font-size:13px;color:var(--mute)}
+.art{grid-auto-flow:row;align-content:center;justify-items:center}
 .soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
 .slot{border:2px dashed var(--line);border-radius:20px;padding:24px;display:flex;gap:16px;align-items:center;color:var(--mute)}
 .slot svg{flex:none;width:52px;height:52px}
@@ -261,7 +270,11 @@ footer a{color:var(--mute)}
     <h3 class="sec-head"><span class="dot live"></span>Out now on Google Play</h3>
     <article class="feature">
       <div class="art">
-        <video src="trailer.mp4" poster="pn-1.jpg" data-frames="pn-1.jpg,pn-2.jpg,pn-3.jpg,pn-4.jpg,pn-5.jpg,pn-6.jpg,pn-7.jpg,pn-8.jpg" controls playsinline preload="none" aria-label="Pumpkin Night trailer"></video>
+        <div class="vwrap">
+          <video src="trailer.mp4" poster="pn-1.jpg" data-frames="pn-1.jpg,pn-2.jpg,pn-3.jpg,pn-4.jpg,pn-5.jpg,pn-6.jpg,pn-7.jpg,pn-8.jpg" playsinline preload="none" aria-label="Pumpkin Night trailer"></video>
+          <button type="button" class="vplay" aria-label="Play trailer"><span></span></button>
+        </div>
+        <p class="vhint">Tap to play the trailer</p>
       </div>
       <div class="info">
         <div class="tags"><span class="tag">Android</span><span class="tag">Out now</span><span class="tag">$1 · full game</span><span class="tag">No ads</span><span class="tag">No in-app purchases</span><span class="tag">Plays offline</span><span class="tag">English &amp; Hebrew</span></div>
@@ -288,7 +301,11 @@ footer a{color:var(--mute)}
     <p class="sec-sub">Trailers are ready, the games are almost there. Both will launch at the same $1 price.</p>
     <article class="feature next">
       <div class="art">
-        <video src="moonlight-trailer.mp4" poster="mr-1.jpg" data-frames="mr-1.jpg,mr-2.jpg,mr-3.jpg,mr-4.jpg,mr-5.jpg,mr-6.jpg,mr-7.jpg,mr-8.jpg" controls playsinline preload="none" aria-label="Moonlight Riders trailer"></video>
+        <div class="vwrap">
+          <video src="moonlight-trailer.mp4" poster="mr-1.jpg" data-frames="mr-1.jpg,mr-2.jpg,mr-3.jpg,mr-4.jpg,mr-5.jpg,mr-6.jpg,mr-7.jpg,mr-8.jpg" playsinline preload="none" aria-label="Moonlight Riders trailer"></video>
+          <button type="button" class="vplay" aria-label="Play trailer"><span></span></button>
+        </div>
+        <p class="vhint">Tap to play the trailer</p>
       </div>
       <div class="info">
         <div class="tags"><span class="tag">Android</span><span class="tag hot">Coming soon</span><span class="tag">$1 · full game</span><span class="tag">No ads</span><span class="tag">No in-app purchases</span><span class="tag">Plays offline</span><span class="tag">English &amp; Hebrew</span></div>
@@ -308,7 +325,11 @@ footer a{color:var(--mute)}
 
     <article class="feature next">
       <div class="art">
-        <video src="fourtorches-trailer.mp4" poster="ft-1.jpg" data-frames="ft-1.jpg,ft-2.jpg,ft-3.jpg,ft-4.jpg,ft-5.jpg,ft-6.jpg,ft-7.jpg,ft-8.jpg" controls playsinline preload="none" aria-label="Four Torches trailer"></video>
+        <div class="vwrap">
+          <video src="fourtorches-trailer.mp4" poster="ft-1.jpg" data-frames="ft-1.jpg,ft-2.jpg,ft-3.jpg,ft-4.jpg,ft-5.jpg,ft-6.jpg,ft-7.jpg,ft-8.jpg" playsinline preload="none" aria-label="Four Torches trailer"></video>
+          <button type="button" class="vplay" aria-label="Play trailer"><span></span></button>
+        </div>
+        <p class="vhint">Tap to play the trailer</p>
       </div>
       <div class="info">
         <div class="tags"><span class="tag">Android</span><span class="tag hot">Coming soon</span><span class="tag">$1 · full game</span><span class="tag">No ads</span><span class="tag">No in-app purchases</span><span class="tag">Plays offline</span><span class="tag">English &amp; Hebrew</span></div>
@@ -362,6 +383,15 @@ footer a{color:var(--mute)}
 
 <script>
 {
+  for (const w of document.querySelectorAll(".vwrap")) {
+    const v = w.querySelector("video"), b = w.querySelector(".vplay");
+    b.addEventListener("click", () => {
+      for (const o of document.querySelectorAll("video")) if (o !== v) o.pause();
+      b.remove(); v.controls = true;
+      const hint = w.nextElementSibling; if (hint && hint.classList.contains("vhint")) hint.style.visibility = "hidden";
+      v.play().catch(() => {});
+    });
+  }
   for (const v of document.querySelectorAll("video[data-frames]")) {
     const frames = v.dataset.frames.split(",");
     frames.forEach(f => { const im = new Image(); im.src = f; });
