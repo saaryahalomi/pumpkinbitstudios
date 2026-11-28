@@ -56,6 +56,18 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:
 .splash img{width:min(420px,80vw);height:auto;display:block;margin:0 auto;mix-blend-mode:screen}
 .splash p{margin:6px 0 0;color:#cfa86a;font:600 20px Fraunces,Georgia,serif;letter-spacing:.02em}
 
+/* promise */
+.promise{background:var(--bg3);border-block:1px solid var(--line)}
+.promise h2{font-size:clamp(32px,4.4vw,52px);text-align:center}
+.promise .sub{text-align:center;color:var(--mute);font-size:18px;max-width:60ch;margin:14px auto 34px}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.pillar{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px 22px;text-align:center}
+.pillar .big{display:block;font:800 clamp(30px,3.4vw,40px)/1.05 Fraunces,Georgia,serif;color:var(--orange2);margin-bottom:8px;white-space:nowrap}
+.pillar b{display:block;font-size:18px;margin-bottom:4px}
+.pillar span{color:var(--mute);font-size:15px}
+.pillar.price{border-color:var(--gold);box-shadow:0 0 30px rgba(242,193,78,.15)}
+.pillar.price .big{color:var(--gold)}
+
 /* games */
 .games{background:var(--bg2)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
@@ -144,6 +156,7 @@ footer a{color:var(--mute)}
     </a>
     <div class="links">
       <a href="#games">Games</a>
+      <a href="#promise">Our promise</a>
       <a href="#about">About</a>
       <a href="#support">Support</a>
     </div>
@@ -229,6 +242,19 @@ footer a{color:var(--mute)}
   <div class="ground"></div>
 </header>
 
+<section class="promise band" id="promise">
+  <div class="wrap">
+    <h2>Fun first. Always.</h2>
+    <p class="sub">Our games are built for one thing: having a great time. No tricks, no paywalls, no interruptions.</p>
+    <div class="pillars">
+      <div class="pillar"><span class="big">0</span><b>In-app purchases</b><span>Never. Not now, not later, not ever.</span></div>
+      <div class="pillar"><span class="big">0</span><b>Ads</b><span>Never. Nothing gets between you and the game.</span></div>
+      <div class="pillar price"><span class="big">$1</span><b>The full game, forever</b><span>One fixed, one-time price. Pay once, it's yours.</span></div>
+      <div class="pillar"><span class="big">100%</span><b>Fun</b><span>Every upgrade is earned by playing, never by paying.</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="games band" id="games">
   <div class="wrap">
     <div class="head">
@@ -243,7 +269,7 @@ footer a{color:var(--mute)}
         <video src="trailer.mp4" poster="poster.jpg" controls playsinline preload="none" aria-label="Pumpkin Night trailer"></video>
       </div>
       <div class="info">
-        <div class="tags"><span class="tag">Android</span><span class="tag">Out now</span><span class="tag">No ads</span><span class="tag">No in-app purchases</span><span class="tag">Plays offline</span></div>
+        <div class="tags"><span class="tag">Android</span><span class="tag">Out now</span><span class="tag">$1 · full game</span><span class="tag">No ads</span><span class="tag">No in-app purchases</span><span class="tag">Plays offline</span></div>
         <h3>Pumpkin Night</h3>
         <p class="genre">Action Tower Defense with Roguelite Progression</p>
         <p class="slogan">Defend. Fall. Upgrade. Come Back Stronger.</p>
@@ -297,7 +323,7 @@ footer a{color:var(--mute)}
     </div>
     <div class="values">
       <div class="value"><b>Made to be played</b><span>Short sessions, real challenge, and that "one more run" feeling.</span></div>
-      <div class="value"><b>No ads in your face</b><span>You came to play, not to watch commercials.</span></div>
+      <div class="value"><b>Plays anywhere</b><span>No internet needed. Play on the bus, on a plane, or in a power outage.</span></div>
       <div class="value"><b>Personal</b><span>Our friends, our pets and our in-jokes live inside our games.</span></div>
     </div>
   </div>
