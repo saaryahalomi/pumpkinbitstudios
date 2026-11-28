@@ -71,9 +71,9 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:
 .arrows button:hover,.arrows button:focus-visible{border-color:var(--gold);outline:none}
 .gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:var(--purple) transparent}
 .gallery{gap:12px}
-.gallery figure{flex:none;margin:0;width:clamp(120px,13vw,150px);scroll-snap-align:start}
+.gallery figure{flex:none;margin:0;width:clamp(110px,11vw,140px);scroll-snap-align:start}
 .gallery button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px}
-.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:14px;border:1px solid var(--line);display:block;transition:transform .15s}
+.gallery img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;border:1px solid var(--line);display:block;transition:transform .15s}
 .gallery button:hover img{transform:translateY(-3px);border-color:var(--gold)}
 .box{position:fixed;inset:0;z-index:50;background:rgba(8,4,14,.92);display:grid;place-items:center;padding:16px}
 .box[hidden]{display:none}
@@ -267,14 +267,12 @@ footer a{color:var(--mute)}
       <div class="arrows"><button type="button" id="prev" aria-label="Previous screenshots">&#8249;</button><button type="button" id="next" aria-label="Next screenshots">&#8250;</button></div>
     </div>
     <div class="gallery" id="gallery" tabindex="0" aria-label="Pumpkin Night screenshots">
-        <figure><button type="button" data-src="shot1.jpg" aria-label="Enlarge: Halloween shooter survival — defend your house"><img src="shot1.jpg" alt="Halloween shooter survival — defend your house" loading="lazy" width="480" height="853"></button></figure>
-        <figure><button type="button" data-src="shot2.jpg" aria-label="Enlarge: Build turrets and catapults"><img src="shot2.jpg" alt="Build turrets and catapults" loading="lazy" width="480" height="853"></button></figure>
-        <figure><button type="button" data-src="shot3.jpg" aria-label="Enlarge: Friends join the fight"><img src="shot3.jpg" alt="Friends join the fight" loading="lazy" width="480" height="853"></button></figure>
-        <figure><button type="button" data-src="shot4.jpg" aria-label="Enlarge: Crazy bosses try to end your night"><img src="shot4.jpg" alt="Crazy bosses try to end your night" loading="lazy" width="480" height="853"></button></figure>
-        <figure><button type="button" data-src="shot5.jpg" aria-label="Enlarge: Pick a new upgrade every level"><img src="shot5.jpg" alt="Pick a new upgrade every level" loading="lazy" width="480" height="853"></button></figure>
-        <figure><button type="button" data-src="shot6.jpg" aria-label="Enlarge: Training camp upgrades between nights"><img src="shot6.jpg" alt="Training camp upgrades between nights" loading="lazy" width="480" height="853"></button></figure>
-        <figure><button type="button" data-src="shot7.jpg" aria-label="Enlarge: A big surprise for those who beat Hard"><img src="shot7.jpg" alt="A big surprise for those who beat Hard" loading="lazy" width="480" height="853"></button></figure>
-        <figure><button type="button" data-src="shot8.jpg" aria-label="Enlarge: One price, the full game"><img src="shot8.jpg" alt="One price, the full game" loading="lazy" width="480" height="853"></button></figure>
+        <figure><button type="button" data-src="shot1.jpg" aria-label="Enlarge: Defending the house against waves of monsters"><img src="shot1.jpg" alt="Defending the house against waves of monsters" loading="lazy" width="480" height="853"></button></figure>
+        <figure><button type="button" data-src="shot2.jpg" aria-label="Enlarge: Zombies rise from the floor and spiders drop from the ceiling"><img src="shot2.jpg" alt="Zombies rise from the floor and spiders drop from the ceiling" loading="lazy" width="480" height="853"></button></figure>
+        <figure><button type="button" data-src="shot3.jpg" aria-label="Enlarge: Giant Spider boss fight"><img src="shot3.jpg" alt="Giant Spider boss fight" loading="lazy" width="480" height="853"></button></figure>
+        <figure><button type="button" data-src="shot4.jpg" aria-label="Enlarge: The Witch Queen boss arrives"><img src="shot4.jpg" alt="The Witch Queen boss arrives" loading="lazy" width="480" height="853"></button></figure>
+        <figure><button type="button" data-src="shot5.jpg" aria-label="Enlarge: Level up: pick a new upgrade"><img src="shot5.jpg" alt="Level up: pick a new upgrade" loading="lazy" width="480" height="853"></button></figure>
+        <figure><button type="button" data-src="shot6.jpg" aria-label="Enlarge: Training Camp: spend party points between nights"><img src="shot6.jpg" alt="Training Camp: spend party points between nights" loading="lazy" width="480" height="853"></button></figure>
     </div>
 
     <div class="soon">
