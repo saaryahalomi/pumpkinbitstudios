@@ -90,6 +90,15 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:
 .play:hover{transform:translateY(-2px);border-color:var(--gold)}
 .play small{display:block;font-size:11px;opacity:.8;line-height:1}
 .play b{display:block;font-size:20px;line-height:1.1}
+.sec-head{display:flex;align-items:center;gap:12px;font-size:clamp(24px,3vw,34px);margin:0 0 18px}
+.soon-head{margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
+.sec-sub{color:var(--mute);margin:-8px 0 8px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--gold);flex:none}
+.dot.live{background:#3ddc84;box-shadow:0 0 0 5px rgba(61,220,132,.2)}
+.feature.next{margin-top:20px}
+.tag.hot{background:var(--orange);color:#1b0d05;border-color:var(--orange)}
+.soonbtn{opacity:.7;cursor:default}
+.soonbtn:hover{transform:none;border-color:#555}
 .soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
 .slot{border:2px dashed var(--line);border-radius:20px;padding:24px;display:flex;gap:16px;align-items:center;color:var(--mute)}
 .slot svg{flex:none;width:52px;height:52px}
@@ -245,16 +254,17 @@ footer a{color:var(--mute)}
     <div class="head">
       <div>
         <h2>Our games</h2>
-        <p>Our first game is out on Google Play — and more are brewing in the cauldron.</p>
+        <p>One game out on Google Play, two more brewing in the cauldron.</p>
       </div>
     </div>
 
+    <h3 class="sec-head"><span class="dot live"></span>Out now on Google Play</h3>
     <article class="feature">
       <div class="art">
         <video src="trailer.mp4" poster="poster.jpg" controls playsinline preload="none" aria-label="Pumpkin Night trailer"></video>
       </div>
       <div class="info">
-        <div class="tags"><span class="tag">Android</span><span class="tag">Out now</span><span class="tag">$1 · full game</span><span class="tag">No ads</span><span class="tag">No in-app purchases</span><span class="tag">Plays offline</span></div>
+        <div class="tags"><span class="tag">Android</span><span class="tag">Out now</span><span class="tag">$1 · full game</span><span class="tag">No ads</span><span class="tag">No in-app purchases</span><span class="tag">Plays offline</span><span class="tag">English &amp; Hebrew</span></div>
         <h3>Pumpkin Night</h3>
         <p class="genre">Action Tower Defense with Roguelite Progression</p>
         <p class="slogan">Defend. Fall. Upgrade. Come Back Stronger.</p>
@@ -274,16 +284,47 @@ footer a{color:var(--mute)}
     </article>
 
 
-    <div class="soon">
-      <div class="slot">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><use href="#pumpkin" transform="translate(26 28) scale(.42)"/></svg>
-        <div><b>Next game</b>Being carved right now. Check back soon.</div>
+    <h3 class="sec-head soon-head"><span class="dot"></span>Coming soon</h3>
+    <p class="sec-sub">Trailers are ready, the games are almost there. Both will launch at the same $1 price.</p>
+    <article class="feature next">
+      <div class="art">
+        <video src="moonlight-trailer.mp4" poster="moonlight-poster.jpg" controls playsinline preload="none" aria-label="Moonlight Riders trailer"></video>
       </div>
-      <div class="slot">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="18" fill="none" stroke="#f2c14e" stroke-width="3" stroke-dasharray="6 6"/><path d="M26 18v16M18 26h16" stroke="#f2c14e" stroke-width="3" stroke-linecap="round"/></svg>
-        <div><b>Apps, too</b>Handy little apps are on the way.</div>
+      <div class="info">
+        <div class="tags"><span class="tag">Android</span><span class="tag hot">Coming soon</span><span class="tag">$1 · full game</span><span class="tag">No ads</span><span class="tag">No in-app purchases</span><span class="tag">Plays offline</span><span class="tag">English &amp; Hebrew</span></div>
+        <h3>Moonlight Riders</h3>
+        <p class="genre">Turn-Based Fantasy Tactics Roguelite</p>
+        <p class="slogan">Lead your army. Outsmart the battlefield. Slay the boss.</p>
+        <p>Ride out under the moon at the head of a small army. Battle across a branching map of five lands, grow your troops, and outthink every enemy on the grid.</p>
+        <ul class="facts">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 L5 8 L9.5 12 L12 6 L14.5 12 L19 8 L21 18z" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span>Lead a hero and an army of five unit stacks into tactical grid battles</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span>Cast spells, find magic items, and unlock new heroes, elite units and spells as you rise in rank</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6 L9 4 L15 6 L21 4 V18 L15 20 L9 18 L3 20z M9 4 V18 M15 6 V20" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span>Five lands, each with its own boss, music and monsters</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L20 6 V12 C20 16.5 16.5 19.5 12 21 C7.5 19.5 4 16.5 4 12 V6z" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span>Shops, upgrade shrines and random events on every run</span></li>
+        </ul>
+        <span class="play soonbtn" aria-label="Coming soon to Google Play"><span><small>COMING SOON TO</small><b>Google Play</b></span></span>
       </div>
-    </div>
+    </article>
+
+    <article class="feature next">
+      <div class="art">
+        <video src="fourtorches-trailer.mp4" poster="fourtorches-poster.jpg" controls playsinline preload="none" aria-label="Four Torches trailer"></video>
+      </div>
+      <div class="info">
+        <div class="tags"><span class="tag">Android</span><span class="tag hot">Coming soon</span><span class="tag">$1 · full game</span><span class="tag">No ads</span><span class="tag">No in-app purchases</span><span class="tag">Plays offline</span><span class="tag">English &amp; Hebrew</span></div>
+        <h3>Four Torches</h3>
+        <p class="genre">First-Person Dungeon Crawler RPG</p>
+        <p class="slogan">Four heroes. Four torches. One very deep dungeon.</p>
+        <p>A love letter to the classic dungeon crawlers of the '90s, in beautiful modern pixel art. Swipe your way through dark corridors, one step at a time.</p>
+        <ul class="facts">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3" fill="none" stroke="#f2c14e" stroke-width="2"/><circle cx="16" cy="9" r="3" fill="none" stroke="#f2c14e" stroke-width="2"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M11 20c0-3 2.5-5 5-5s5 2 5 5" fill="none" stroke="#f2c14e" stroke-width="2"/></svg><span>Build your own party of four — race and class really matter</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 2.5 3 4 3 6a3 3 0 0 1-6 0c0-2 1-3.5 3-6z M10 13 h4 l-1 8 h-2z" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span>Turn-based combat with front-line fighters and back-row casters</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4" fill="none" stroke="#f2c14e" stroke-width="2"/><path d="M12 12 H21 M18 12 V15 M21 12 V15" stroke="#f2c14e" stroke-width="2" stroke-linecap="round"/></svg><span>Levers, pressure plates, secret walls and locked doors</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6 L9 4 L15 6 L21 4 V18 L15 20 L9 18 L3 20z M9 4 V18 M15 6 V20" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span>Three worlds, three floors each, and a boss waiting at the bottom</span></li>
+        </ul>
+        <span class="play soonbtn" aria-label="Coming soon to Google Play"><span><small>COMING SOON TO</small><b>Google Play</b></span></span>
+      </div>
+    </article>
   </div>
 </section>
 
