@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PumpkinBit Studios</title>
+<meta name="description" content="PumpkinBit Studios — small indie studio from Haifa making games and apps. Home of Pumpkin Night.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, mischievous indie studio; a night-time poster, not a corporate page
+   IDEA: the front porch of a house on Halloween night — the studio's lamp is on, games are the lit windows
+   PICTURE: a big moonlit scene: hill, a haunted house with glowing windows, jack-o'-lanterns, a black cat, bats
+   COLOUR and TYPE: brand colours — deep plum night, pumpkin orange, gold; Fraunces (lowercase serif like the logo) + Nunito Sans
+   LAYOUT: nav, poster hero with the scene, games shelf (one featured game + "more coming"), about, support, footer */
+:root{color-scheme:dark;--bg:#140b22;--bg2:#1d1030;--bg3:#271640;--ink:#f6ecdf;--mute:#c9b8d8;--orange:#ff8a1f;--orange2:#ffb347;--gold:#f2c14e;--purple:#6b3fa0;--line:rgba(242,193,78,.22)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--orange2)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(20,11,34,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold);font:600 22px/1 Fraunces,Georgia,serif}
+.brand img{height:40px;width:auto;border-radius:8px}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover,.links a:focus-visible{background:var(--bg3);color:var(--gold)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(180deg,#140b22 0%,#2a1446 62%,#3a1c4f 100%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(36px,5vw,72px) max(5vw,16px) 0}
+.kicker{color:var(--gold);font-weight:800;font-size:15px;margin:0 0 14px}
+.hero h1{font-size:clamp(40px,6vw,72px);color:var(--ink)}
+.hero h1 span{display:block;font-weight:600;font-size:.5em;color:var(--mute);margin-top:12px}
+.hero p.lead{font-size:18px;color:var(--mute);max-width:52ch;margin:20px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--orange);color:#1b0d05;box-shadow:0 8px 28px rgba(255,138,31,.35)}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.scene{position:relative;aspect-ratio:6/5;width:100%;align-self:end}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.ground{height:28px;background:#0d0617;margin-top:-2px}
+
+/* logo splash */
+.splash{background:#000;text-align:center;padding:clamp(40px,6vw,80px) 16px}
+.splash img{max-width:min(520px,90%);height:auto}
+.splash p{margin:14px 0 0;color:#cfa86a;font:600 20px Fraunces,Georgia,serif;letter-spacing:.02em}
+
+/* games */
+.games{background:var(--bg2)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.head h2{font-size:clamp(32px,4vw,48px)}
+.head p{color:var(--mute);margin:8px 0 0;max-width:60ch}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--bg3);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.art{display:grid;place-items:center;padding:clamp(20px,3vw,36px);background:radial-gradient(circle at 50% 40%,#4a2470,#1a0e2e 75%)}
+.art video{width:min(100%,340px);aspect-ratio:9/16;border-radius:26px;border:4px solid var(--orange);box-shadow:0 0 40px rgba(255,138,31,.35);background:#000;display:block}
+.gal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:40px 0 14px}
+.gal-head h3{font-size:clamp(24px,3vw,32px)}
+.arrows{display:flex;gap:8px}
+.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg3);color:var(--gold);font-size:20px;cursor:pointer}
+.arrows button:hover,.arrows button:focus-visible{border-color:var(--gold);outline:none}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:var(--purple) transparent}
+.gallery{gap:12px}
+.gallery figure{flex:none;margin:0;width:clamp(120px,13vw,150px);scroll-snap-align:start}
+.gallery button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px}
+.gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:14px;border:1px solid var(--line);display:block;transition:transform .15s}
+.gallery button:hover img{transform:translateY(-3px);border-color:var(--gold)}
+.box{position:fixed;inset:0;z-index:50;background:rgba(8,4,14,.92);display:grid;place-items:center;padding:16px}
+.box[hidden]{display:none}
+.box img{max-height:90vh;max-width:100%;border-radius:18px}
+.box button{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg3);color:var(--gold);font-size:22px;cursor:pointer}
+.info{padding:clamp(24px,3.5vw,44px);display:flex;flex-direction:column;gap:14px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:800;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.info h3{font-size:clamp(34px,4vw,48px);color:var(--orange2)}
+.genre{color:var(--gold);font-weight:800;margin:0}
+.info p{margin:0;color:var(--mute)}
+.slogan{font:600 20px/1.3 Fraunces,Georgia,serif;color:var(--ink)!important}
+.facts{list-style:none;padding:0;margin:4px 0 6px;display:grid;gap:10px}
+.facts li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.facts svg{width:24px;height:24px;margin-top:2px}
+.play{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;border:1px solid #555;border-radius:12px;padding:10px 20px;text-decoration:none;min-height:56px;align-self:start;transition:transform .15s}
+.play:hover{transform:translateY(-2px);border-color:var(--gold)}
+.play small{display:block;font-size:11px;opacity:.8;line-height:1}
+.play b{display:block;font-size:20px;line-height:1.1}
+.soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.slot{border:2px dashed var(--line);border-radius:20px;padding:24px;display:flex;gap:16px;align-items:center;color:var(--mute)}
+.slot svg{flex:none;width:52px;height:52px}
+.slot b{display:block;color:var(--ink);font-family:Fraunces,Georgia,serif;font-size:19px}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.about h2{font-size:clamp(32px,4vw,48px);margin-bottom:18px}
+.about p{color:var(--mute);margin:0 0 14px;max-width:60ch}
+.values{display:grid;gap:14px}
+.value{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.value b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px;color:var(--gold);margin-bottom:4px}
+.value span{color:var(--mute)}
+
+/* support */
+.support{background:var(--orange);color:#1b0d05}
+.support .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.support h2{font-size:clamp(30px,4vw,44px)}
+.support p{margin:8px 0 0;max-width:56ch;font-weight:600}
+.support .btn{background:#1b0d05;color:var(--orange2)}
+
+footer{background:#0d0617;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px max(5vw,16px)}
+footer a{color:var(--mute)}
+
+.leaf{position:absolute;top:-30px;width:18px;height:18px;pointer-events:none;animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.leaf{display:none}.btn,.play{transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:860px){
+  .hero .wrap,.feature,.about .wrap{grid-template-columns:minmax(0,1fr)}
+  .art{min-height:280px}
+}
+@media(max-width:600px){
+  .brand span{display:none}
+  .links a{padding:10px}
+  .hero .wrap{padding-top:28px}
+  .head{margin-bottom:22px}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="PumpkinBit Studios home">
+      <img id="navLogo" alt="" hidden>
+      <span>pumpkinbit studios</span>
+    </a>
+    <div class="links">
+      <a href="#games">Games</a>
+      <a href="#about">About</a>
+      <a href="#support">Support</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="leaves" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <p class="kicker">Indie games &amp; apps from Haifa</p>
+      <h1>Games made by friends, for long nights.<span>Small studio. Big pumpkin energy.</span></h1>
+      <p class="lead">PumpkinBit Studios is a tiny independent studio. We make the kind of games we love to play ourselves — quick to pick up, hard to put down, and full of little jokes from our own lives.</p>
+      <div class="btns">
+        <a class="btn primary" href="#games">See our games</a>
+        <a class="btn ghost" href="https://play.google.com/store/apps/details?id=pumpkinnight.saar.com" rel="noopener">Pumpkin Night on Google Play</a>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <radialGradient id="moon" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d8"/><stop offset=".7" stop-color="#ffe3a0"/><stop offset="1" stop-color="#f2c14e"/></radialGradient>
+          <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".45"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb347" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient>
+          <linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa23a"/><stop offset="1" stop-color="#d2600c"/></linearGradient>
+          <g id="pumpkin">
+            <ellipse cx="0" cy="34" rx="46" ry="8" fill="#000" opacity=".35"/>
+            <circle cx="0" cy="0" r="58" fill="url(#glow)"/>
+            <ellipse cx="-16" cy="4" rx="22" ry="28" fill="url(#pk)"/>
+            <ellipse cx="16" cy="4" rx="22" ry="28" fill="url(#pk)"/>
+            <ellipse cx="0" cy="4" rx="20" ry="30" fill="#ff9a2e"/>
+            <path d="M-3 -24 q2 -14 10 -16" stroke="#3f6b2a" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M-20 -4 l10 -8 l4 10z M20 -4 l-10 -8 l-4 10z" fill="#ffe27a"/>
+            <path d="M-22 12 q22 18 44 0 l-6 8 l-6 -5 l-6 7 l-6 -7 l-6 7 l-6 -5z" fill="#ffe27a"/>
+          </g>
+          <g id="bat"><path d="M0 0 q-8 -10 -22 -6 q8 2 6 10 q-6 -4 -12 0 q10 2 10 10 q6 -8 18 -4 q12 -4 18 4 q0 -8 10 -10 q-6 -4 -12 0 q-2 -8 6 -10 q-14 -4 -22 6z" fill="#0d0617"/></g>
+        </defs>
+        <circle cx="420" cy="120" r="140" fill="url(#halo)"/>
+        <circle cx="420" cy="120" r="78" fill="url(#moon)"/>
+        <circle cx="392" cy="100" r="10" fill="#f2c14e" opacity=".35"/><circle cx="440" cy="142" r="14" fill="#f2c14e" opacity=".3"/>
+        <g fill="#fff3d0"><circle cx="70" cy="60" r="2"/><circle cx="160" cy="30" r="1.6"/><circle cx="250" cy="90" r="2"/><circle cx="560" cy="40" r="1.6"/><circle cx="300" cy="22" r="1.4"/><circle cx="530" cy="230" r="1.6"/><circle cx="40" cy="170" r="1.4"/></g>
+        <use href="#bat" x="300" y="70" transform="scale(1)"/>
+        <use href="#bat" x="520" y="200" transform="translate(-80 -40) scale(1.2)"/>
+        <use href="#bat" x="200" y="150" transform="scale(.8) translate(40 0)"/>
+        <!-- hills -->
+        <path d="M0 360 Q150 300 300 340 T600 320 V500 H0z" fill="#2e1645"/>
+        <path d="M0 410 Q180 370 330 400 T600 390 V500 H0z" fill="#1d0e2e"/>
+        <!-- house -->
+        <g transform="translate(150 190)">
+          <path d="M20 210 V96 L110 20 L200 96 V210z" fill="#140a20"/>
+          <path d="M10 102 L110 12 L210 102" stroke="#0a0512" stroke-width="16" fill="none" stroke-linejoin="round"/>
+          <rect x="150" y="30" width="22" height="50" fill="#140a20"/>
+          <path d="M96 110 L110 98 L124 110 V140 H96z" fill="#ffb347"/>
+          <rect x="44" y="128" width="40" height="40" rx="4" fill="#ffd27a"/>
+          <rect x="138" y="128" width="40" height="40" rx="4" fill="#ffd27a"/>
+          <path d="M44 148 H84 M64 128 V168 M138 148 H178 M158 128 V168" stroke="#140a20" stroke-width="4"/>
+          <path d="M92 210 V172 a18 18 0 0 1 36 0 V210z" fill="#2e1645"/>
+          <circle cx="120" cy="190" r="2.5" fill="#f2c14e"/>
+          <!-- cat on roof edge -->
+          <g transform="translate(176 76)" fill="#05020a">
+            <ellipse cx="0" cy="0" rx="14" ry="11"/><circle cx="10" cy="-12" r="8"/>
+            <path d="M5 -18 l2 -9 l5 6z M13 -18 l4 -8 l3 8z"/>
+            <path d="M-12 2 q-18 -2 -14 -22" stroke="#05020a" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="12" cy="-12" r="1.6" fill="#ffe27a"/><circle cx="16" cy="-12" r="1.6" fill="#ffe27a"/>
+          </g>
+        </g>
+        <!-- fence -->
+        <g fill="#0d0617"><rect x="0" y="420" width="600" height="6"/><g id="pk2"></g></g>
+        <g fill="#0d0617">
+          <path d="M20 440 V410 l6 -8 l6 8 V440z M60 440 V410 l6 -8 l6 8 V440z M100 440 V410 l6 -8 l6 8 V440z M480 440 V410 l6 -8 l6 8 V440z M520 440 V410 l6 -8 l6 8 V440z M560 440 V410 l6 -8 l6 8 V440z"/>
+        </g>
+        <use href="#pumpkin" x="0" y="0" transform="translate(110 452)"/>
+        <use href="#pumpkin" x="0" y="0" transform="translate(470 456) scale(.8)"/>
+        <use href="#pumpkin" x="0" y="0" transform="translate(300 470) scale(1.15)"/>
+        <rect x="0" y="482" width="600" height="18" fill="#0d0617"/>
+      </svg>
+    </div>
+  </div>
+  <div class="ground"></div>
+</header>
+
+<section class="splash" id="logoSplash" hidden aria-label="PumpkinBit Studios logo">
+  <img id="bigLogo" alt="PumpkinBit Studios logo">
+  <p>presents</p>
+</section>
+
+<section class="games band" id="games">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Our games</h2>
+        <p>Our first game is out on Google Play — and more are brewing in the cauldron.</p>
+      </div>
+    </div>
+
+    <article class="feature">
+      <div class="art">
+        <video src="trailer.mp4" poster="poster.jpg" controls playsinline preload="none" aria-label="Pumpkin Night trailer"></video>
+      </div>
+      <div class="info">
+        <div class="tags"><span class="tag">Android</span><span class="tag">Out now</span><span class="tag">No ads</span><span class="tag">No in-app purchases</span><span class="tag">Plays offline</span></div>
+        <h3>Pumpkin Night</h3>
+        <p class="genre">Action Tower Defense with Roguelite Progression</p>
+        <p class="slogan">Defend. Fall. Upgrade. Come Back Stronger.</p>
+        <p>It's Halloween, the monsters are coming for the house, and only Saar — armed with a shotgun — and Belle, his loyal black cat, stand in their way. Hold the line until sunrise.</p>
+        <ul class="facts">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#f2c14e" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#f2c14e" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Survive 15 minutes of night until the sun comes up</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3z" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span>Build turrets and catapults, and repair the walls before they break</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span>Pick a new upgrade every level and build a crazy combo</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3" fill="none" stroke="#f2c14e" stroke-width="2"/><circle cx="16" cy="9" r="3" fill="none" stroke="#f2c14e" stroke-width="2"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M11 20c0-3 2.5-5 5-5s5 2 5 5" fill="none" stroke="#f2c14e" stroke-width="2"/></svg><span>Friends join the fight, crazy bosses crash the party</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L12 4 L20 20z" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/><path d="M12 11v4" stroke="#f2c14e" stroke-width="2" stroke-linecap="round"/></svg><span>Fall, spend your party points at the training camp, come back stronger</span></li>
+        </ul>
+        <a class="play" href="https://play.google.com/store/apps/details?id=pumpkinnight.saar.com" rel="noopener" aria-label="Get Pumpkin Night on Google Play">
+          <svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true"><path d="M2 1 L16 15 L2 29z" fill="#00d26a"/><path d="M2 1 L21 11.5 L16 15z" fill="#ffd400"/><path d="M2 29 L21 18.5 L16 15z" fill="#ff3d57"/><path d="M21 11.5 L27 15 L21 18.5 L16 15z" fill="#3b9cff"/></svg>
+          <span><small>GET IT ON</small><b>Google Play</b></span>
+        </a>
+      </div>
+    </article>
+
+    <div class="gal-head">
+      <h3>Screenshots</h3>
+      <div class="arrows"><button type="button" id="prev" aria-label="Previous screenshots">&#8249;</button><button type="button" id="next" aria-label="Next screenshots">&#8250;</button></div>
+    </div>
+    <div class="gallery" id="gallery" tabindex="0" aria-label="Pumpkin Night screenshots">
+        <figure><button type="button" data-src="shot1.jpg" aria-label="Enlarge: Halloween shooter survival — defend your house"><img src="shot1.jpg" alt="Halloween shooter survival — defend your house" loading="lazy" width="480" height="853"></button></figure>
+        <figure><button type="button" data-src="shot2.jpg" aria-label="Enlarge: Build turrets and catapults"><img src="shot2.jpg" alt="Build turrets and catapults" loading="lazy" width="480" height="853"></button></figure>
+        <figure><button type="button" data-src="shot3.jpg" aria-label="Enlarge: Friends join the fight"><img src="shot3.jpg" alt="Friends join the fight" loading="lazy" width="480" height="853"></button></figure>
+        <figure><button type="button" data-src="shot4.jpg" aria-label="Enlarge: Crazy bosses try to end your night"><img src="shot4.jpg" alt="Crazy bosses try to end your night" loading="lazy" width="480" height="853"></button></figure>
+        <figure><button type="button" data-src="shot5.jpg" aria-label="Enlarge: Pick a new upgrade every level"><img src="shot5.jpg" alt="Pick a new upgrade every level" loading="lazy" width="480" height="853"></button></figure>
+        <figure><button type="button" data-src="shot6.jpg" aria-label="Enlarge: Training camp upgrades between nights"><img src="shot6.jpg" alt="Training camp upgrades between nights" loading="lazy" width="480" height="853"></button></figure>
+        <figure><button type="button" data-src="shot7.jpg" aria-label="Enlarge: A big surprise for those who beat Hard"><img src="shot7.jpg" alt="A big surprise for those who beat Hard" loading="lazy" width="480" height="853"></button></figure>
+        <figure><button type="button" data-src="shot8.jpg" aria-label="Enlarge: One price, the full game"><img src="shot8.jpg" alt="One price, the full game" loading="lazy" width="480" height="853"></button></figure>
+    </div>
+
+    <div class="soon">
+      <div class="slot">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><use href="#pumpkin" transform="translate(26 28) scale(.42)"/></svg>
+        <div><b>Next game</b>Being carved right now. Check back soon.</div>
+      </div>
+      <div class="slot">
+        <svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="18" fill="none" stroke="#f2c14e" stroke-width="3" stroke-dasharray="6 6"/><path d="M26 18v16M18 26h16" stroke="#f2c14e" stroke-width="3" stroke-linecap="round"/></svg>
+        <div><b>Apps, too</b>Handy little apps are on the way.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about band" id="about">
+  <div class="wrap">
+    <div>
+      <h2>A studio born from Halloween parties</h2>
+      <p>PumpkinBit Studios started the way the best things do — with friends, a few too many jack-o'-lanterns, and a story worth telling. Our first game grew straight out of the Halloween nights we used to host in Haifa.</p>
+      <p>We're a small team that builds games at night and on weekends, because we can't stop. Every game we make carries our pumpkin on the opening screen — that's our promise it was made with care.</p>
+    </div>
+    <div class="values">
+      <div class="value"><b>Made to be played</b><span>Short sessions, real challenge, and that "one more run" feeling.</span></div>
+      <div class="value"><b>No ads in your face</b><span>You came to play, not to watch commercials.</span></div>
+      <div class="value"><b>Personal</b><span>Our friends, our pets and our in-jokes live inside our games.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="support band" id="support">
+  <div class="wrap">
+    <div>
+      <h2>Like what we make?</h2>
+      <p>Buying our games keeps the lights on. If you want to go a step further, a coffee goes a long way at 2 a.m.</p>
+    </div>
+    <a class="btn" href="https://ko-fi.com/saar2192" rel="noopener">Buy us a coffee on Ko-fi</a>
+  </div>
+</section>
+
+<div class="box" id="box" hidden role="dialog" aria-label="Screenshot"><img id="boxImg" alt=""><button type="button" id="boxClose" aria-label="Close">&#215;</button></div>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> PumpkinBit Studios · Haifa</span>
+    <span><a href="#games">Games</a> · <a href="#about">About</a> · <a href="https://ko-fi.com/saar2192" rel="noopener">Ko-fi</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const LOGO = ""; // data URI of the official PumpkinBit Studios logo goes here
+  if (LOGO) {
+    for (const id of ["navLogo","bigLogo"]) { const el = document.getElementById(id); el.src = LOGO; el.hidden = false; }
+    document.getElementById("logoSplash").hidden = false;
+  }
+  const g = document.getElementById("gallery");
+  const step = d => g.scrollBy({left: d * g.clientWidth * .8, behavior: "smooth"});
+  document.getElementById("prev").addEventListener("click", () => step(-1));
+  document.getElementById("next").addEventListener("click", () => step(1));
+  g.addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+  const box = document.getElementById("box"), boxImg = document.getElementById("boxImg");
+  const close = () => { box.hidden = true; boxImg.src = ""; };
+  g.addEventListener("click", e => { const b = e.target.closest("button[data-src]"); if (!b) return; boxImg.src = b.dataset.src; boxImg.alt = b.querySelector("img").alt; box.hidden = false; document.getElementById("boxClose").focus(); });
+  box.addEventListener("click", e => { if (e.target !== boxImg) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) close(); });
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce) {
+    const box = document.querySelector(".leaves");
+    const cols = ["#ff8a1f","#f2c14e","#c4501a","#8a3a1a"];
+    box.innerHTML = Array.from({length:14}, (_, i) => {
+      const left = Math.random()*100, dur = 9+Math.random()*9, delay = -Math.random()*18, dx = (Math.random()*160-80)+"px";
+      const c = cols[i % cols.length];
+      return `<svg class="leaf" style="left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s;--dx:${dx}" viewBox="0 0 20 20"><path d="M10 1 C16 6 18 12 10 19 C2 12 4 6 10 1z" fill="${c}"/><path d="M10 3 V18" stroke="#0005" stroke-width="1"/></svg>`;
+    }).join("");
+  }
+}
+</script>
+</body>
+</html>
