@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pumpkin Night – Halloween Tower Defense Shooter for Android</title>
+<meta name="description" content="Pumpkin Night is a 16-bit action tower defense game for Android. Defend the Halloween party from zombies and bosses. $1, no ads, no in-app purchases.">
+<meta property="og:title" content="Pumpkin Night">
+<meta property="og:description" content="It's Halloween party night… and the monsters weren't invited. Pumpkin Night: 16-bit tower defense on Android. $1, no ads.">
+<meta property="og:image" content="https://pumpkinbitstudios.com/pn-wide-1.jpg">
+<link rel="icon" href="favicon-v2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&amp;family=Nunito+Sans:wght@400;600;800&amp;family=Rubik:wght@400;600;800&amp;family=Frank+Ruhl+Libre:wght@700;900&amp;family=Cairo:wght@400;600;800&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, mischievous indie studio; a night-time poster, not a corporate page
+   IDEA: the front porch of a house on Halloween night — the studio's lamp is on, games are the lit windows
+   PICTURE: a big moonlit scene: hill, a haunted house with glowing windows, jack-o'-lanterns, a black cat, bats
+   COLOUR and TYPE: brand colours — deep plum night, pumpkin orange, gold; Fraunces (lowercase serif like the logo) + Nunito Sans
+   LAYOUT: nav, poster hero with the scene, games shelf (one featured game + "more coming"), about, support, footer */
+:root{color-scheme:dark;--bg:#140b22;--bg2:#1d1030;--bg3:#271640;--ink:#f6ecdf;--mute:#c9b8d8;--orange:#ff8a1f;--orange2:#ffb347;--gold:#f2c14e;--purple:#6b3fa0;--line:rgba(242,193,78,.22)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--orange2)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(20,11,34,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold);font:600 22px/1 Fraunces,Georgia,serif}
+.brand img{height:40px;width:auto;mix-blend-mode:screen}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover,.links a:focus-visible{background:var(--bg3);color:var(--gold)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(180deg,#140b22 0%,#2a1446 62%,#3a1c4f 100%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(36px,5vw,72px) max(5vw,16px) 0}
+.kicker{color:var(--gold);font-weight:800;font-size:15px;margin:0 0 14px}
+.hero h1{font-size:clamp(40px,6vw,72px);color:var(--ink)}
+.hero h1 span{display:block;font-weight:600;font-size:.5em;color:var(--mute);margin-top:12px}
+.hero h1 span.h1t{display:inline;font-size:1em;font-weight:inherit;color:inherit;margin:0}
+.hero p.lead{font-size:18px;color:var(--mute);max-width:52ch;margin:20px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--orange);color:#1b0d05;box-shadow:0 8px 28px rgba(255,138,31,.35)}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.scene{position:relative;aspect-ratio:6/5;width:100%;align-self:end}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.ground{height:28px;background:#0d0617;margin-top:-2px}
+
+/* logo splash */
+.splash{background:var(--bg);text-align:center;padding:clamp(28px,4vw,56px) 16px 0}
+.splash img{width:min(420px,80vw);height:auto;display:block;margin:0 auto;mix-blend-mode:screen}
+.splash p{margin:6px 0 0;color:#cfa86a;font:600 20px Fraunces,Georgia,serif;letter-spacing:.02em}
+
+/* promise */
+.promise{background:var(--bg3);border-block:1px solid var(--line)}
+.promise h2{font-size:clamp(32px,4.4vw,52px);text-align:center}
+.promise .sub{text-align:center;color:var(--mute);font-size:18px;max-width:60ch;margin:14px auto 34px}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.pillar{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px 22px;text-align:center}
+.pillar .big{display:block;font:800 clamp(30px,3.4vw,40px)/1.05 Fraunces,Georgia,serif;color:var(--orange2);margin-bottom:8px;white-space:nowrap}
+.pillar b{display:block;font-size:18px;margin-bottom:4px}
+.pillar span{color:var(--mute);font-size:15px}
+.pillar.price{border-color:var(--gold);box-shadow:0 0 30px rgba(242,193,78,.15)}
+.pillar.price .big{color:var(--gold)}
+
+/* language switcher + per-language type */
+.lang{position:relative}
+.langbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg3);color:var(--ink);font:600 15px "Nunito Sans",system-ui,sans-serif;cursor:pointer}
+.langbtn:hover,.langbtn:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.langbtn svg{width:18px;height:18px}
+.langmenu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;list-style:none;margin:0;padding:6px;min-width:170px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.5);z-index:20}
+.langmenu[hidden]{display:none}
+.langmenu button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 16px "Nunito Sans",Rubik,Cairo,system-ui,sans-serif;cursor:pointer;text-align:start}
+.langmenu button:hover,.langmenu button:focus-visible{background:var(--bg3);color:var(--gold);outline:none}
+.langmenu button[aria-current="true"]{color:var(--orange2)}
+.langmenu small{opacity:.6;font-size:13px}
+html[lang=he] body,html[lang=he] .langbtn{font-family:Rubik,system-ui,sans-serif}
+html[lang=he] h1,html[lang=he] h2,html[lang=he] h3,html[lang=he] .slogan,html[lang=he] .value b,html[lang=he] .pillar .big{font-family:"Frank Ruhl Libre",Rubik,serif}
+html[lang=ar] body,html[lang=ar] .langbtn{font-family:Cairo,system-ui,sans-serif}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] .slogan,html[lang=ar] .value b,html[lang=ar] .pillar .big{font-family:Cairo,system-ui,sans-serif;font-weight:800}
+html[lang=ar] h1,html[lang=ar] h2{line-height:1.3}
+html[lang=ru] h1,html[lang=ru] h2,html[lang=ru] h3,html[lang=ru] .slogan,html[lang=ru] .value b{font-family:"Playfair Display",Georgia,serif}
+html[dir=rtl] .hero h1 span{letter-spacing:0}
+html[dir=rtl] .vhint{direction:rtl}
+
+@media(max-width:600px){
+  nav .wrap{padding-block:6px}
+  nav .lang{order:2;margin-inline-start:auto}
+  nav .links{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:space-between;gap:0}
+  nav .links a{padding:8px 10px;font-size:15px;white-space:nowrap;flex:none}
+}
+
+/* games */
+.games{background:var(--bg2)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.head h2{font-size:clamp(32px,4vw,48px)}
+.head p{color:var(--mute);margin:10px 0 0;max-width:68ch;font-size:17px}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--bg3);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.art{display:grid;place-items:center;padding:clamp(20px,3vw,36px);background:radial-gradient(circle at 50% 40%,#4a2470,#1a0e2e 75%)}
+.art video{width:min(100%,340px);aspect-ratio:9/16;border-radius:26px;border:4px solid var(--orange);box-shadow:0 0 40px rgba(255,138,31,.35);background:#000;display:block}
+.info{padding:clamp(24px,3.5vw,44px);display:flex;flex-direction:column;gap:14px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:800;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.info h3{font-size:clamp(34px,4vw,48px);color:var(--orange2)}
+.genre{color:var(--gold);font-weight:800;margin:0}
+.info p{margin:0;color:var(--mute)}
+.slogan{font:600 20px/1.3 Fraunces,Georgia,serif;color:var(--ink)!important}
+.facts{list-style:none;padding:0;margin:4px 0 6px;display:grid;gap:10px}
+.facts li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.facts svg{width:24px;height:24px;margin-top:2px}
+.play{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;border:1px solid #555;border-radius:12px;padding:10px 20px;text-decoration:none;min-height:56px;align-self:start;transition:transform .15s}
+.play:hover{transform:translateY(-2px);border-color:var(--gold)}
+.play small{display:block;font-size:11px;opacity:.8;line-height:1}
+.play b{display:block;font-size:20px;line-height:1.1}
+.sec-head{display:flex;align-items:center;gap:12px;font-size:clamp(24px,3vw,34px);margin:0 0 18px}
+.soon-head{margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
+.sec-sub{color:var(--mute);margin:-8px 0 8px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--gold);flex:none}
+.dot.live{background:#3ddc84;box-shadow:0 0 0 5px rgba(61,220,132,.2)}
+.feature.next{margin-top:20px}
+.tag.hot{background:var(--orange);color:#1b0d05;border-color:var(--orange)}
+.soonbtn{opacity:.7;cursor:default}
+.soonbtn:hover{transform:none;border-color:#555}
+.vwrap{position:relative;width:min(100%,340px)}
+.vwrap video{width:100%}
+.vplay{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer;border-radius:26px;display:grid;place-items:center;padding:0}
+.vplay span{width:76px;height:76px;border-radius:50%;background:rgba(20,11,34,.72);border:3px solid var(--orange);box-shadow:0 0 30px rgba(255,138,31,.5);display:grid;place-items:center;transition:transform .15s}
+.vplay span::after{content:"";margin-left:6px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent var(--orange2)}
+.vplay:hover span,.vplay:focus-visible span{transform:scale(1.1)}
+.vplay:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.vfade{position:absolute;inset:4px;border-radius:22px;background:#000;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.vfade.on{opacity:1}
+.vhint{margin:12px 0 0;text-align:center;font-size:13px;color:var(--mute)}
+.art{grid-auto-flow:row;align-content:center;justify-items:center}
+.soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.slot{border:2px dashed var(--line);border-radius:20px;padding:24px;display:flex;gap:16px;align-items:center;color:var(--mute)}
+.slot svg{flex:none;width:52px;height:52px}
+.slot b{display:block;color:var(--ink);font-family:Fraunces,Georgia,serif;font-size:19px}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.about h2{font-size:clamp(32px,4vw,48px);margin-bottom:18px}
+.about p{color:var(--mute);margin:0 0 14px;max-width:60ch}
+.values{display:grid;gap:14px}
+.value{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.value b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px;color:var(--gold);margin-bottom:4px}
+.value span{color:var(--mute)}
+
+/* support */
+.support{background:var(--orange);color:#1b0d05}
+.support .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.support h2{font-size:clamp(30px,4vw,44px)}
+.support p{margin:8px 0 0;max-width:56ch;font-weight:600}
+.support .btn{background:#1b0d05;color:var(--orange2)}
+
+footer{background:#0d0617;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px max(5vw,16px)}
+footer a{color:var(--mute)}
+
+.leaf{position:absolute;top:-30px;width:18px;height:18px;pointer-events:none;animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.leaf{display:none}.btn,.play{transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:860px){
+  .hero .wrap,.feature,.about .wrap{grid-template-columns:minmax(0,1fr)}
+  .art{min-height:280px}
+}
+@media(max-width:600px){
+  .brand span{display:none}
+  .links a{padding:10px}
+  .hero .wrap{padding-top:28px}
+  .head{margin-bottom:22px}
+}
+
+
+/* game page */
+.gbanner{position:relative;background:#000}
+.gbanner img{display:block;width:100%;max-width:1600px;margin:0 auto;height:auto}
+.gbanner::after{content:"";position:absolute;inset:auto 0 0 0;height:10%;background:linear-gradient(transparent,var(--bg))}
+.gintro{padding-top:8px}
+.gintro .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.gintro h1{font-size:clamp(40px,6vw,68px);color:var(--orange2)}
+.gintro .lead{font-size:18px;color:var(--mute);margin:14px 0 18px;max-width:60ch}
+.buybox{background:var(--bg3);border:1px solid var(--gold);border-radius:22px;padding:24px;display:grid;gap:14px;justify-items:start;box-shadow:0 0 34px rgba(242,193,78,.12)}
+.buybox .price{font:800 44px/1 Fraunces,Georgia,serif;color:var(--gold)}
+.buybox p{margin:0;color:var(--mute)}
+.wide{position:relative;max-width:1000px;margin:0 auto}
+.wide.vwrap{width:100%}
+.wide video{display:block;width:100%;aspect-ratio:16/9;border-radius:20px;border:3px solid var(--orange);box-shadow:0 0 40px rgba(255,138,31,.3);background:#000}
+.wide .vplay{border-radius:20px}
+.wide .vfade{inset:3px;border-radius:18px}
+.center{text-align:center}
+.sech{font-size:clamp(30px,4vw,46px);margin-bottom:22px}
+.story{max-width:760px;margin:0 auto}
+.story p{font-size:18px;color:var(--mute);margin:0 0 16px}
+.story p:first-of-type::first-letter{font:800 3.2em/0.9 Fraunces,Georgia,serif;float:inline-start;margin-inline-end:10px;margin-top:4px;color:var(--orange2)}
+html[lang=he] .story p:first-of-type::first-letter,html[lang=ar] .story p:first-of-type::first-letter{font:inherit;float:none;margin:0;color:inherit}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.fcard,.ccard{background:var(--bg3);border:1px solid var(--line);border-radius:20px;padding:22px}
+.fcard svg{width:34px;height:34px;margin-bottom:10px}
+.fcard h3,.ccard h3{font-size:22px;margin-bottom:8px;color:var(--ink)}
+.fcard p,.ccard p{margin:0;color:var(--mute)}
+.ccard h3{color:var(--orange2)}
+.alt{background:var(--bg2)}
+.diff{max-width:760px;margin:0 auto;text-align:center}
+.diff p{font-size:18px;color:var(--mute);margin:0}
+.levels{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.shots{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.shots figure{margin:0}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:16px}
+.zoom img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);transition:transform .15s}
+.zoom:hover img{transform:translateY(-3px);border-color:var(--gold)}
+.zoom:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.box{position:fixed;inset:0;z-index:50;background:rgba(8,4,14,.94);display:grid;place-items:center;padding:16px}
+.box[hidden]{display:none}
+.box img{max-width:100%;max-height:90vh;border-radius:14px}
+.box .x{position:absolute;top:14px;inset-inline-end:14px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg3);color:var(--gold);font-size:22px;cursor:pointer}
+.deal{text-align:center}
+.deal .wrap{display:grid;justify-items:center;gap:14px}
+.deal p{max-width:62ch;color:var(--mute);font-size:18px;margin:0}
+.back{color:var(--ink)}
+.arr{display:inline-block}
+html[dir=rtl] .arr{transform:scaleX(-1)}
+@media(max-width:860px){.gintro .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.shots{grid-template-columns:minmax(0,1fr)}.gbanner img{max-height:none}}
+
+.pitch{font:800 clamp(24px,3vw,32px)/1.2 Fraunces,Georgia,serif;color:var(--ink);margin:0 0 10px}
+.pull{font:800 clamp(22px,3vw,30px)/1.25 Fraunces,Georgia,serif;color:var(--orange2);border-inline-start:4px solid var(--orange);padding-inline-start:16px;margin:26px 0 0}
+html[lang=he] .pitch,html[lang=he] .pull{font-family:"Frank Ruhl Libre",Rubik,serif}
+html[lang=ar] .pitch,html[lang=ar] .pull{font-family:Cairo,sans-serif;line-height:1.4}
+html[lang=ru] .pitch,html[lang=ru] .pull{font-family:"Playfair Display",Georgia,serif}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,4vw,48px);align-items:start}
+.ns{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px}
+.ns h3{font-size:24px;color:var(--orange2);margin-bottom:10px}
+.ns p{margin:0;color:var(--mute)}
+.sub2{color:var(--mute);font-size:18px;margin:-10px 0 24px}
+.mlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-bottom:12px}
+.mon{background:var(--bg3);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.mon b{display:block;font-size:18px;color:var(--ink);margin-bottom:4px}
+.mon span{color:var(--mute);font-size:15px}
+.more{color:var(--mute);font-style:italic;margin:6px 0 34px}
+.boss{background:var(--bg3);border:1px solid var(--orange);border-radius:20px;padding:22px}
+.boss h4{margin:0 0 6px;font:800 22px/1.15 Fraunces,Georgia,serif;color:var(--orange2)}
+html[lang=he] .boss h4{font-family:"Frank Ruhl Libre",Rubik,serif}
+html[lang=ar] .boss h4{font-family:Cairo,sans-serif}
+html[lang=ru] .boss h4{font-family:"Playfair Display",Georgia,serif}
+.boss p{margin:0;color:var(--mute)}
+.boss q{display:block;margin-top:10px;color:var(--gold);font-style:italic;quotes:none}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.bonus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.bonus div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
+.bonus b{display:block;color:var(--gold);font-size:17px;margin-bottom:4px}
+.bonus span{color:var(--mute);font-size:15px}
+.tc p{font-size:18px;color:var(--mute);margin:0 0 12px;max-width:70ch}
+.why{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.why li{background:var(--bg3);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--ink)}
+.facts2{width:100%;border-collapse:collapse;max-width:760px}
+.facts2 th,.facts2 td{padding:12px 4px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.facts2 th{color:var(--mute);font-weight:600;width:42%}
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;list-style:none;font-weight:800;font-size:18px;padding:14px 0;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--orange2);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0 0 16px;color:var(--mute)}
+.ctrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+
+.about{max-width:760px;margin:0 auto}
+.about h2{margin-top:36px}
+.about h2:first-child{margin-top:0}
+.inart{margin:26px 0}
+.about .inart{margin-inline:clamp(-120px,-8vw,0px)}
+@media(max-width:900px){.about .inart{margin-inline:0}}
+</style>
+</head>
+<body>
+<nav data-i18n-aria="a_main" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html" data-i18n-aria="a_home" aria-label="PumpkinBit Studios home">
+      <img src="logo-icon-v2.jpg" alt="" width="44" height="40">
+      <span>pumpkinbit studios</span>
+    </a>
+    <div class="links">
+      <a class="back" href="index.html#games"><span class="arr" aria-hidden="true">←</span> <span data-i18n="n0">All games</span></a>
+      <a href="#trailer" data-i18n="n1">Trailer</a>
+      <a href="#about" data-i18n="n2">Story</a>
+    </div>
+    <div class="lang">
+      <button type="button" class="langbtn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="langCur">EN</span></button>
+      <ul class="langmenu" id="langMenu" hidden>
+        <li><button type="button" data-lang="en">English <small>EN</small></button></li>
+        <li><button type="button" data-lang="he">עברית <small>HE</small></button></li>
+        <li><button type="button" data-lang="ar">العربية <small>AR</small></button></li>
+        <li><button type="button" data-lang="ru">Русский <small>RU</small></button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="gbanner"><img src="pn-wide-1.jpg" data-i18n-alt="sh1" alt="Pumpkin Night key art: Saar with his shotgun, the Witch Queen and the PumpkinBit pumpkin" width="1365" height="768"></div>
+
+<header class="gintro band">
+  <div class="wrap">
+    <div>
+      <p class="kicker"><span class="dot live" style="display:inline-block;vertical-align:middle;margin-inline-end:8px"></span><span data-i18n="k1">Out now on Google Play</span></p>
+      <h1>Pumpkin Night</h1>
+      <p class="slogan" data-i18n="h_tag">Survive the Halloween party. Defend the house. Come back stronger.</p>
+      <p class="genre" data-i18n="h_sub">A 16-bit action tower defense game with roguelite progression, for Android.</p>
+      <p class="pitch" data-i18n="p_h">It's Halloween party night… and the monsters weren't invited.</p>
+      <p class="lead" data-i18n="p_t">You, a shotgun and a black cat have until sunrise to keep a house full of party guests alive. Build turrets, rebuild broken walls, call in a holy-grenade catapult, and survive wave after wave of zombies, skeletons, ghosts and one very angry Witch Queen. You will fall. Upgrade. Come back stronger.</p>
+    </div>
+    <div class="buybox">
+      <span class="price">$1</span>
+      <p data-i18n="bb">$1 once. No ads. No in-app purchases. Plays offline.</p>
+      <a class="play" href="https://play.google.com/store/apps/details?id=pumpkinnight.saar.com" rel="noopener" data-i18n-aria="a_gp" aria-label="Get Pumpkin Night on Google Play"><svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true"><path d="M2 1 L16 15 L2 29z" fill="#00d26a"/><path d="M2 1 L21 11.5 L16 15z" fill="#ffd400"/><path d="M2 29 L21 18.5 L16 15z" fill="#ff3d57"/><path d="M21 11.5 L27 15 L21 18.5 L16 15z" fill="#3b9cff"/></svg><span><small data-i18n="gp">GET IT ON</small><b>Google Play</b></span></a>
+      <a class="btn ghost" href="#trailer" data-i18n="watch">Watch the trailer</a>
+    </div>
+  </div>
+</header>
+
+<section class="band alt" id="trailer">
+  <div class="wrap">
+    <h2 class="sech center" data-i18n="watch">Watch the trailer</h2>
+    <div class="wide vwrap">
+      <video src="pn-trailer-wide.mp4" poster="pn-trailer-cover.jpg" playsinline preload="none" data-i18n-aria="a_tr" aria-label="Pumpkin Night trailer"></video>
+      <div class="vfade" aria-hidden="true"></div>
+      <button type="button" class="vplay" data-i18n-aria="a_play" aria-label="Play trailer"><span></span></button>
+    </div>
+    <p class="vhint" data-i18n="tr_hint">Tap to play the trailer</p>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap story about">
+    <h2 class="sech" data-i18n="st_h">The story</h2>
+    <p data-i18n="st1">Every year, three friends threw a Halloween party in Haifa: Saar, Itzik and Elad. Costumes, music, too much candy, and a house full of people having the time of their lives.</p>
+    <figure class="inart"><button type="button" class="zoom" data-src="pn-art-outside.jpg"><img src="pn-art-outside.jpg" data-i18n-alt="sh4" alt="Saar and Belle defend the house from a horde of pumpkin-headed skeletons, zombies and ghosts in the graveyard" loading="lazy" width="1400" height="788"></button></figure>
+    <p data-i18n="st3">At dusk the graveyard behind the house starts to stir. Zombies crawl out of the ground, skeletons march up the road, ghosts drift through the walls, and the bats are already circling the roof. Nobody invited them. And they are not here for the snacks.</p>
+    <p data-i18n="st4">Saar grabs his shotgun. His black cat, Belle, jumps onto the rug and refuses to leave his side. The guests do what guests do: they panic, they hide, and some of them pick up a bat and join the fight. The party is not over until the sun comes up.</p>
+    <figure class="inart"><button type="button" class="zoom" data-src="pn-art-inside.jpg"><img src="pn-art-inside.jpg" data-i18n-alt="sh5" alt="Inside the house: Saar and his friends fight off monsters while a giant spider breaks through the wall" loading="lazy" width="1400" height="788"></button></figure>
+    <p class="pull" data-i18n="st5">The night is 15 minutes long. It feels much longer.</p>
+    <h2 class="sech" data-i18n="gp_h">How the game plays</h2>
+    <p data-i18n="gp_p">Saar can only shoot where he is facing, so the whole game is about turning toward the danger at the right moment. Place turrets around the house, rebuild the walls the monsters smash, and pick a new upgrade every time you level up. When you fall, your party points go to the Training Camp for permanent upgrades, so every night, even a losing one, makes you stronger.</p>
+    <figure class="inart"><button type="button" class="zoom" data-src="pn-wide-2.jpg"><img src="pn-wide-2.jpg" data-i18n-alt="sh2" alt="The Witch Queen, a giant spider and a horde of skeletons, zombies and haunted pumpkins storm the house" loading="lazy" width="1400" height="788"></button></figure>
+  </div>
+</section>
+
+<section class="band alt deal">
+  <div class="wrap">
+    <h2 class="sech" data-i18n="cta_h">Can you survive the night?</h2>
+    <p data-i18n="cta_p">No ads. No in-app purchases. Just fast, pure fun.</p>
+    <div class="ctrow"><a class="play" href="https://play.google.com/store/apps/details?id=pumpkinnight.saar.com" rel="noopener" data-i18n-aria="a_gp" aria-label="Get Pumpkin Night on Google Play"><svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true"><path d="M2 1 L16 15 L2 29z" fill="#00d26a"/><path d="M2 1 L21 11.5 L16 15z" fill="#ffd400"/><path d="M2 29 L21 18.5 L16 15z" fill="#ff3d57"/><path d="M21 11.5 L27 15 L21 18.5 L16 15z" fill="#3b9cff"/></svg><span><small data-i18n="gp">GET IT ON</small><b>Google Play</b></span></a></div>
+  </div>
+</section>
+
+<div class="box" id="box" hidden role="dialog"><img id="boxImg" alt=""><button type="button" class="x" id="boxClose" data-i18n-aria="a_close" aria-label="Close">&#215;</button></div>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> PumpkinBit Studios · <span data-i18n="ft">Haifa, Israel</span></span>
+    <span><a href="index.html">pumpkinbitstudios.com</a> · <a href="https://ko-fi.com/saar2192" rel="noopener">Ko-fi</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const I18N = {"he": {"n0": "כל המשחקים", "n1": "טריילר", "n2": "העלילה", "a_home": "פאמפקין־ביט סטודיוס, דף הבית", "a_tr": "הטריילר של Pumpkin Night", "a_play": "נגן טריילר", "a_gp": "Pumpkin Night בגוגל פליי", "a_close": "סגירה", "a_main": "ראשי", "gp": "השיגו ב־", "ft": "חיפה, ישראל", "tr_hint": "לחצו כדי לנגן את הטריילר", "k1": "זמין עכשיו בגוגל פליי", "h_tag": "שרדו את מסיבת האלווין. הגנו על הבית. חזרו חזקים יותר.", "h_sub": "משחק הגנת מגדלים ואקשן של 16 ביט עם התקדמות רוגלייט, לאנדרואיד.", "p_h": "זה ליל מסיבת האלווין… ואת המפלצות אף אחד לא הזמין.", "p_t": "לך, לרובה ציד ולחתולה שחורה יש זמן עד הזריחה להשאיר בחיים בית מלא באורחי מסיבה. בנו צריחים, בנו מחדש קירות שבורים, הזעיקו מקלעת רימוני קודש, ושרדו גל אחרי גל של זומבים, שלדים, רוחות ומלכת מכשפות אחת מאוד כועסת. אתם תיפלו. תשתדרגו. תחזרו חזקים יותר.", "bb": "‏1$ פעם אחת. בלי פרסומות. בלי רכישות בתוך המשחק. עובד בלי אינטרנט.", "watch": "לצפייה בטריילר", "tr_h": "תצליחו לשרוד את הלילה?", "st_h": "העלילה", "st1": "כל שנה, שלושה חברים עשו מסיבת האלווין בחיפה: סער, איציק ואלעד. תחפושות, מוזיקה, יותר מדי ממתקים, ובית מלא באנשים שעושים את החיים.", "st2": "השנה, הגיע עוד מישהו.", "st3": "עם רדת החשכה, בית הקברות שמאחורי הבית מתחיל לזוז. זומבים זוחלים מתוך האדמה, שלדים צועדים במעלה הדרך, רוחות מרחפות דרך הקירות, והעטלפים כבר חגים מעל הגג. אף אחד לא הזמין אותם. והם לא באו בשביל החטיפים.", "st4": "סער תופס את רובה הציד. בל, החתולה השחורה שלו, קופצת על השטיח ומסרבת לזוז ממנו. האורחים עושים מה שאורחים עושים: נבהלים, מתחבאים, וחלקם מרימים מחבט ומצטרפים לקרב. המסיבה לא נגמרת עד שהשמש עולה.", "st5": "הלילה נמשך 15 דקות. זה מרגיש הרבה יותר.", "gp_h": "איך משחקים", "gp_p": "סער יורה רק לכיוון שאליו הוא פונה, ולכן כל המשחק הוא להסתובב אל הסכנה ברגע הנכון. מציבים צריחים מסביב לבית, בונים מחדש את הקירות שהמפלצות מנפצות, ובוחרים שדרוג חדש בכל עליית שלב. כשנופלים, נקודות המסיבה הולכות למחנה האימונים לשדרוגים קבועים, כך שכל לילה, גם כזה שהפסדתם בו, הופך אתכם לחזקים יותר.", "sc_h": "צילומי מסך", "cta_h": "תצליחו לשרוד את הלילה?", "cta_p": "בלי פרסומות. בלי רכישות בתוך המשחק. רק כיף מהיר ונקי.", "sh1": "האיור הראשי של Pumpkin Night: סער עם רובה הציד, מלכת המכשפות והדלעת של פאמפקין־ביט", "sh2": "מלכת המכשפות, עכביש ענק ועדר של שלדים, זומבים ודלעות רדופות מסתערים על הבית", "sh4": "סער ובל מגינים על הבית מפני עדר של שלדים עם ראשי דלעת, זומבים ורוחות בבית הקברות", "sh5": "בתוך הבית: סער והחברים הודפים מפלצות בזמן שעכביש ענק פורץ דרך הקיר"}, "ar": {"n0": "كل الألعاب", "n1": "العرض الدعائي", "n2": "القصة", "a_home": "الصفحة الرئيسية لبامبكين بِت ستوديوز", "a_tr": "العرض الدعائي للعبة Pumpkin Night", "a_play": "تشغيل العرض الدعائي", "a_gp": "Pumpkin Night على Google Play", "a_close": "إغلاق", "a_main": "الرئيسية", "gp": "احصل عليها من", "ft": "حيفا، إسرائيل", "tr_hint": "اضغط لتشغيل العرض الدعائي", "k1": "متوفرة الآن على Google Play", "h_tag": "انجُ من حفلة الهالوين. احمِ البيت. عُد أقوى.", "h_sub": "لعبة دفاع أبراج وأكشن بأسلوب 16 بت مع تقدّم روغلايت، لأجهزة أندرويد.", "p_h": "إنها ليلة حفلة الهالوين… والوحوش لم يدعُها أحد.", "p_t": "أمامك أنت وبندقية صيد وقطة سوداء حتى شروق الشمس لتُبقي بيتًا مليئًا بضيوف الحفلة على قيد الحياة. ابنِ الأبراج، وأعد بناء الجدران المحطمة، واستدعِ منجنيق القنابل المقدسة، وانجُ من موجة تلو الأخرى من الزومبي والهياكل العظمية والأشباح، ومن ملكة ساحرات غاضبة جدًا. ستسقط. ستتطور. وستعود أقوى.", "bb": "‎$1 مرة واحدة. بدون إعلانات. بدون مشتريات داخل اللعبة. تعمل بدون إنترنت.", "watch": "شاهد العرض الدعائي", "tr_h": "هل تستطيع النجاة حتى الصباح؟", "st_h": "القصة", "st1": "كل عام، كان ثلاثة أصدقاء يقيمون حفلة هالوين في حيفا: ساعر وإيتسيك وإلعاد. أزياء تنكرية، وموسيقى، وحلوى أكثر من اللازم، وبيت مليء بأناس يعيشون أجمل لحظاتهم.", "st2": "هذا العام، حضر شيء آخر.", "st3": "عند الغروب تبدأ المقبرة خلف البيت بالتحرك. الزومبي يزحفون من الأرض، والهياكل العظمية تسير على الطريق، والأشباح تعبر الجدران، والخفافيش تحوم فوق السطح. لم يدعُهم أحد. ولم يأتوا من أجل الوجبات الخفيفة.", "st4": "يمسك ساعر ببندقيته. قطته السوداء بيل تقفز على السجادة وترفض أن تبتعد عنه. والضيوف يفعلون ما يفعله الضيوف: يرتعبون، ويختبئون، وبعضهم يمسك بمضرب وينضم إلى القتال. الحفلة لا تنتهي حتى تشرق الشمس.", "st5": "الليلة مدتها 15 دقيقة. لكنها تبدو أطول بكثير.", "gp_h": "طريقة اللعب", "gp_p": "لا يستطيع ساعر إطلاق النار إلا في الاتجاه الذي يواجهه، لذا فاللعبة كلها تدور حول الاستدارة نحو الخطر في اللحظة المناسبة. ضع الأبراج حول البيت، وأعد بناء الجدران التي تحطمها الوحوش، واختر ترقية جديدة مع كل مستوى. وعندما تسقط، تذهب نقاط الحفلة إلى معسكر التدريب لترقيات دائمة، فكل ليلة، حتى الخاسرة منها، تجعلك أقوى.", "sc_h": "لقطات الشاشة", "cta_h": "هل تستطيع النجاة حتى الصباح؟", "cta_p": "بدون إعلانات. بدون مشتريات داخل اللعبة. فقط متعة سريعة وخالصة.", "sh1": "الصورة الرئيسية للعبة Pumpkin Night: ساعر ببندقيته، وملكة الساحرات، ويقطينة بامبكين بِت", "sh2": "ملكة الساحرات وعنكبوت عملاق وحشد من الهياكل العظمية والزومبي واليقطين المسكون يهاجمون البيت", "sh4": "ساعر وبيل يدافعان عن البيت من حشد من الهياكل العظمية برؤوس اليقطين والزومبي والأشباح في المقبرة", "sh5": "داخل البيت: ساعر وأصدقاؤه يصدّون الوحوش بينما يخترق عنكبوت عملاق الجدار"}, "ru": {"n0": "Все игры", "n1": "Трейлер", "n2": "Сюжет", "a_home": "PumpkinBit Studios — главная", "a_tr": "Трейлер Pumpkin Night", "a_play": "Смотреть трейлер", "a_gp": "Pumpkin Night в Google Play", "a_close": "Закрыть", "a_main": "Главное меню", "gp": "ДОСТУПНО В", "ft": "Хайфа, Израиль", "tr_hint": "Нажмите, чтобы посмотреть трейлер", "k1": "Уже в Google Play", "h_tag": "Переживите хэллоуинскую вечеринку. Защитите дом. Вернитесь сильнее.", "h_sub": "16-битный экшен в жанре Tower Defense с прогрессией в стиле рогалика для Android.", "p_h": "Ночь хэллоуинской вечеринки… и монстров никто не звал.", "p_t": "У вас, дробовика и чёрной кошки есть время до рассвета, чтобы сохранить жизнь дому, полному гостей. Стройте турели, восстанавливайте разбитые стены, вызывайте катапульту со святыми гранатами и переживите волну за волной зомби, скелетов, призраков и одну очень злую Королеву ведьм. Вы будете падать. Прокачиваться. Возвращаться сильнее.", "bb": "$1 один раз. Без рекламы. Без покупок в игре. Работает без интернета.", "watch": "Смотреть трейлер", "tr_h": "Сможете пережить эту ночь?", "st_h": "Сюжет", "st1": "Каждый год трое друзей устраивали вечеринку на Хэллоуин в Хайфе: Саар, Ицик и Эльад. Костюмы, музыка, слишком много сладостей и дом, полный людей, которые отрываются по полной.", "st2": "В этом году пришёл кое-кто ещё.", "st3": "В сумерках кладбище за домом начинает шевелиться. Зомби выползают из земли, скелеты маршируют по дороге, призраки проплывают сквозь стены, а летучие мыши уже кружат над крышей. Их никто не приглашал. И пришли они не за закусками.", "st4": "Саар хватает дробовик. Его чёрная кошка Белль запрыгивает на ковёр и не отходит от него ни на шаг. Гости делают то, что обычно делают гости: паникуют, прячутся, а некоторые хватают биту и вступают в бой. Вечеринка не закончится, пока не взойдёт солнце.", "st5": "Ночь длится 15 минут. А ощущается намного дольше.", "gp_h": "Как играть", "gp_p": "Саар стреляет только туда, куда смотрит, поэтому вся игра — это умение вовремя повернуться к опасности. Расставляйте турели вокруг дома, восстанавливайте стены, которые ломают монстры, и выбирайте новое улучшение с каждым уровнем. Когда вы падаете, очки вечеринки уходят в тренировочный лагерь на постоянные улучшения, так что каждая ночь, даже проигранная, делает вас сильнее.", "sc_h": "Скриншоты", "cta_h": "Сможете пережить эту ночь?", "cta_p": "Без рекламы. Без покупок в игре. Только быстрое, чистое веселье.", "sh1": "Главный арт Pumpkin Night: Саар с дробовиком, Королева ведьм и тыква PumpkinBit", "sh2": "Королева ведьм, гигантский паук и орда скелетов, зомби и проклятых тыкв штурмуют дом", "sh4": "Саар и Белль защищают дом от орды тыквоголовых скелетов, зомби и призраков на кладбище", "sh5": "В доме: Саар и друзья отбиваются от монстров, пока гигантский паук проламывает стену"}};
+  const nodes = [...document.querySelectorAll("[data-i18n]")];
+  const anodes = [...document.querySelectorAll("[data-i18n-aria]")];
+  const alts = [...document.querySelectorAll("[data-i18n-alt]")];
+  nodes.forEach(n => n.dataset.en = n.textContent);
+  anodes.forEach(n => n.dataset.enAria = n.getAttribute("aria-label"));
+  alts.forEach(n => n.dataset.enAlt = n.getAttribute("alt"));
+  const codes = {en:"EN", he:"עב", ar:"عر", ru:"РУ"};
+  const setLang = (lang, save) => {
+    if (!codes[lang]) lang = "en";
+    const d = I18N[lang] || {};
+    const pick = (k, en) => lang === "en" ? en : (d[k] || en);
+    nodes.forEach(n => n.textContent = pick(n.dataset.i18n, n.dataset.en));
+    anodes.forEach(n => n.setAttribute("aria-label", pick(n.dataset.i18nAria, n.dataset.enAria)));
+    alts.forEach(n => n.setAttribute("alt", pick(n.dataset.i18nAlt, n.dataset.enAlt)));
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === "he" || lang === "ar") ? "rtl" : "ltr";
+    document.getElementById("langCur").textContent = codes[lang];
+    document.querySelectorAll(".langmenu [data-lang]").forEach(b => b.setAttribute("aria-current", b.dataset.lang === lang));
+    if (save) { try { localStorage.setItem("pb-lang", lang); } catch (e) {} }
+  };
+  let start = "";
+  try { start = localStorage.getItem("pb-lang") || ""; } catch (e) {}
+  if (!start) { const nl = (navigator.language || "en").slice(0, 2).toLowerCase(); start = nl === "iw" ? "he" : (codes[nl] ? nl : "en"); }
+  setLang(start, false);
+  const lb = document.getElementById("langBtn"), lm = document.getElementById("langMenu");
+  const openMenu = o => { lm.hidden = !o; lb.setAttribute("aria-expanded", o); };
+  lb.addEventListener("click", e => { e.stopPropagation(); openMenu(lm.hidden); });
+  lm.addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (!b) return; setLang(b.dataset.lang, true); openMenu(false); lb.focus(); });
+  document.addEventListener("click", e => { if (!lm.hidden && !e.target.closest(".lang")) openMenu(false); });
+
+  const v = document.querySelector(".wide video"), pb = document.querySelector(".wide .vplay");
+  pb.addEventListener("click", () => {
+    pb.remove(); v.controls = true;
+    const f = document.querySelector(".wide .vfade"); if (f) f.remove();
+    document.querySelector(".vhint").style.visibility = "hidden";
+    v.play().catch(() => {});
+  });
+
+  const box = document.getElementById("box"), boxImg = document.getElementById("boxImg");
+  const close = () => { box.hidden = true; boxImg.src = ""; };
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".zoom"); if (!b) return;
+    boxImg.src = b.dataset.src; boxImg.alt = b.querySelector("img").alt; box.hidden = false;
+    document.getElementById("boxClose").focus();
+  });
+  box.addEventListener("click", e => { if (e.target !== boxImg) close(); });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (!box.hidden) close();
+    if (!lm.hidden) { openMenu(false); lb.focus(); }
+  });
+  document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
