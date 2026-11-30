@@ -1,14 +1,15 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>PumpkinBit Studios</title>
-<meta name="description" content="PumpkinBit Studios — small indie studio from Haifa, Israel making games and apps. Home of Pumpkin Night.">
-<link rel="icon" href="favicon-v2.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<meta content="PumpkinBit Studios — small indie studio from Haifa, Israel making Android games. Home of Pumpkin Night." name="description"/>
+<link href="favicon-v2.png" rel="icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&amp;family=Nunito+Sans:wght@400;600;800&amp;display=swap" rel="stylesheet"/>
 <style>
 /* VOICE: warm, mischievous indie studio; a night-time poster, not a corporate page
    IDEA: the front porch of a house on Halloween night — the studio's lamp is on, games are the lit windows
@@ -41,6 +42,7 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:
 .kicker{color:var(--gold);font-weight:800;font-size:15px;margin:0 0 14px}
 .hero h1{font-size:clamp(40px,6vw,72px);color:var(--ink)}
 .hero h1 span{display:block;font-weight:600;font-size:.5em;color:var(--mute);margin-top:12px}
+.hero h1 span.h1t{display:inline;font-size:1em;font-weight:inherit;color:inherit;margin:0}
 .hero p.lead{font-size:18px;color:var(--mute);max-width:52ch;margin:20px 0 28px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent;transition:transform .15s}
@@ -67,6 +69,33 @@ a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:
 .pillar span{color:var(--mute);font-size:15px}
 .pillar.price{border-color:var(--gold);box-shadow:0 0 30px rgba(242,193,78,.15)}
 .pillar.price .big{color:var(--gold)}
+
+/* language switcher + per-language type */
+.lang{position:relative}
+.langbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg3);color:var(--ink);font:600 15px "Nunito Sans",system-ui,sans-serif;cursor:pointer}
+.langbtn:hover,.langbtn:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.langbtn svg{width:18px;height:18px}
+.langmenu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;list-style:none;margin:0;padding:6px;min-width:170px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.5);z-index:20}
+.langmenu[hidden]{display:none}
+.langmenu button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 16px "Nunito Sans",Rubik,Cairo,system-ui,sans-serif;cursor:pointer;text-align:start}
+.langmenu button:hover,.langmenu button:focus-visible{background:var(--bg3);color:var(--gold);outline:none}
+.langmenu button[aria-current="true"]{color:var(--orange2)}
+.langmenu small{opacity:.6;font-size:13px}
+html[lang=he] body,html[lang=he] .langbtn{font-family:Rubik,system-ui,sans-serif}
+html[lang=he] h1,html[lang=he] h2,html[lang=he] h3,html[lang=he] .slogan,html[lang=he] .value b,html[lang=he] .pillar .big{font-family:"Frank Ruhl Libre",Rubik,serif}
+html[lang=ar] body,html[lang=ar] .langbtn{font-family:Cairo,system-ui,sans-serif}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] .slogan,html[lang=ar] .value b,html[lang=ar] .pillar .big{font-family:Cairo,system-ui,sans-serif;font-weight:800}
+html[lang=ar] h1,html[lang=ar] h2{line-height:1.3}
+html[lang=ru] h1,html[lang=ru] h2,html[lang=ru] h3,html[lang=ru] .slogan,html[lang=ru] .value b{font-family:"Playfair Display",Georgia,serif}
+html[dir=rtl] .hero h1 span{letter-spacing:0}
+html[dir=rtl] .vhint{direction:rtl}
+
+@media(max-width:600px){
+  nav .wrap{padding-block:6px}
+  nav .lang{order:2;margin-inline-start:auto}
+  nav .links{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:space-between;gap:0}
+  nav .links a{padding:8px 10px;font-size:15px;white-space:nowrap}
+}
 
 /* games */
 .games{background:var(--bg2)}
@@ -152,242 +181,267 @@ footer a{color:var(--mute)}
 </style>
 </head>
 <body>
-
-<nav aria-label="Main">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="PumpkinBit Studios home">
-      <img src="logo-icon-v2.jpg" alt="" width="44" height="40">
-      <span>pumpkinbit studios</span>
-    </a>
-    <div class="links">
-      <a href="#games">Games</a>
-      <a href="#promise">Our promise</a>
-      <a href="#about">About</a>
-      <a href="#support">Support</a>
+<nav aria-label="Main" data-i18n-aria="t71">
+<div class="wrap">
+<a aria-label="PumpkinBit Studios home" class="brand" data-i18n-aria="t72" href="#top">
+<img alt="" height="40" src="logo-icon-v2.jpg" width="44"/>
+<span>pumpkinbit studios</span>
+</a>
+<div class="links">
+<a data-i18n="t1" href="#games">Games</a>
+<a data-i18n="t2" href="#promise">Our promise</a>
+<a data-i18n="t3" href="#about">About</a>
+<a data-i18n="t4" href="#support">Support</a>
+</div>
+<div class="lang">
+      <button type="button" class="langbtn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="langCur">EN</span></button>
+      <ul class="langmenu" id="langMenu" hidden>
+        <li><button type="button" data-lang="en">English <small>EN</small></button></li>
+        <li><button type="button" data-lang="he">עברית <small>HE</small></button></li>
+        <li><button type="button" data-lang="ar">العربية <small>AR</small></button></li>
+        <li><button type="button" data-lang="ru">Русский <small>RU</small></button></li>
+      </ul>
     </div>
   </div>
 </nav>
-
-<section class="splash" aria-label="PumpkinBit Studios">
-  <img src="logo-v2.jpg" alt="PumpkinBit Studios logo" width="640" height="640">
+<section aria-label="PumpkinBit Studios" class="splash" data-i18n-aria="t73">
+<img alt="PumpkinBit Studios logo" height="640" src="logo-v2.jpg" width="640"/>
 </section>
-
 <header class="hero" id="top">
-  <div class="leaves" aria-hidden="true"></div>
-  <div class="wrap">
-    <div>
-      <p class="kicker">Indie games &amp; apps from Haifa, Israel</p>
-      <h1>Bringing old-school fun back to mobile games.<span>Small studio. Big pumpkin energy.</span></h1>
-      <p class="lead">PumpkinBit Studios is a tiny independent studio. We make the kind of games we love to play ourselves — quick to pick up, hard to put down, and full of little jokes from our own lives.</p>
-      <div class="btns">
-        <a class="btn primary" href="#games">See our games</a>
-        <a class="btn ghost" href="https://play.google.com/store/apps/details?id=pumpkinnight.saar.com" rel="noopener">Pumpkin Night on Google Play</a>
-      </div>
-    </div>
-    <div class="scene" aria-hidden="true">
-      <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMax meet">
-        <defs>
-          <radialGradient id="moon" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d8"/><stop offset=".7" stop-color="#ffe3a0"/><stop offset="1" stop-color="#f2c14e"/></radialGradient>
-          <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".45"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient>
-          <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb347" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient>
-          <linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa23a"/><stop offset="1" stop-color="#d2600c"/></linearGradient>
-          <g id="pumpkin">
-            <ellipse cx="0" cy="34" rx="46" ry="8" fill="#000" opacity=".35"/>
-            <circle cx="0" cy="0" r="58" fill="url(#glow)"/>
-            <ellipse cx="-16" cy="4" rx="22" ry="28" fill="url(#pk)"/>
-            <ellipse cx="16" cy="4" rx="22" ry="28" fill="url(#pk)"/>
-            <ellipse cx="0" cy="4" rx="20" ry="30" fill="#ff9a2e"/>
-            <path d="M-3 -24 q2 -14 10 -16" stroke="#3f6b2a" stroke-width="6" fill="none" stroke-linecap="round"/>
-            <path d="M-20 -4 l10 -8 l4 10z M20 -4 l-10 -8 l-4 10z" fill="#ffe27a"/>
-            <path d="M-22 12 q22 18 44 0 l-6 8 l-6 -5 l-6 7 l-6 -7 l-6 7 l-6 -5z" fill="#ffe27a"/>
-          </g>
-          <g id="bat"><path d="M0 0 q-8 -10 -22 -6 q8 2 6 10 q-6 -4 -12 0 q10 2 10 10 q6 -8 18 -4 q12 -4 18 4 q0 -8 10 -10 q-6 -4 -12 0 q-2 -8 6 -10 q-14 -4 -22 6z" fill="#0d0617"/></g>
-        </defs>
-        <circle cx="420" cy="120" r="140" fill="url(#halo)"/>
-        <circle cx="420" cy="120" r="78" fill="url(#moon)"/>
-        <circle cx="392" cy="100" r="10" fill="#f2c14e" opacity=".35"/><circle cx="440" cy="142" r="14" fill="#f2c14e" opacity=".3"/>
-        <g fill="#fff3d0"><circle cx="70" cy="60" r="2"/><circle cx="160" cy="30" r="1.6"/><circle cx="250" cy="90" r="2"/><circle cx="560" cy="40" r="1.6"/><circle cx="300" cy="22" r="1.4"/><circle cx="530" cy="230" r="1.6"/><circle cx="40" cy="170" r="1.4"/></g>
-        <use href="#bat" x="300" y="70" transform="scale(1)"/>
-        <use href="#bat" x="520" y="200" transform="translate(-80 -40) scale(1.2)"/>
-        <use href="#bat" x="200" y="150" transform="scale(.8) translate(40 0)"/>
-        <!-- hills -->
-        <path d="M0 360 Q150 300 300 340 T600 320 V500 H0z" fill="#2e1645"/>
-        <path d="M0 410 Q180 370 330 400 T600 390 V500 H0z" fill="#1d0e2e"/>
-        <!-- house -->
-        <g transform="translate(150 190)">
-          <path d="M20 210 V96 L110 20 L200 96 V210z" fill="#140a20"/>
-          <path d="M10 102 L110 12 L210 102" stroke="#0a0512" stroke-width="16" fill="none" stroke-linejoin="round"/>
-          <rect x="150" y="30" width="22" height="50" fill="#140a20"/>
-          <path d="M96 110 L110 98 L124 110 V140 H96z" fill="#ffb347"/>
-          <rect x="44" y="128" width="40" height="40" rx="4" fill="#ffd27a"/>
-          <rect x="138" y="128" width="40" height="40" rx="4" fill="#ffd27a"/>
-          <path d="M44 148 H84 M64 128 V168 M138 148 H178 M158 128 V168" stroke="#140a20" stroke-width="4"/>
-          <path d="M92 210 V172 a18 18 0 0 1 36 0 V210z" fill="#2e1645"/>
-          <circle cx="120" cy="190" r="2.5" fill="#f2c14e"/>
-          <!-- cat on roof edge -->
-          <g transform="translate(176 76)" fill="#05020a">
-            <ellipse cx="0" cy="0" rx="14" ry="11"/><circle cx="10" cy="-12" r="8"/>
-            <path d="M5 -18 l2 -9 l5 6z M13 -18 l4 -8 l3 8z"/>
-            <path d="M-12 2 q-18 -2 -14 -22" stroke="#05020a" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <circle cx="12" cy="-12" r="1.6" fill="#ffe27a"/><circle cx="16" cy="-12" r="1.6" fill="#ffe27a"/>
-          </g>
-        </g>
-        <!-- fence -->
-        <g fill="#0d0617"><rect x="0" y="420" width="600" height="6"/><g id="pk2"></g></g>
-        <g fill="#0d0617">
-          <path d="M20 440 V410 l6 -8 l6 8 V440z M60 440 V410 l6 -8 l6 8 V440z M100 440 V410 l6 -8 l6 8 V440z M480 440 V410 l6 -8 l6 8 V440z M520 440 V410 l6 -8 l6 8 V440z M560 440 V410 l6 -8 l6 8 V440z"/>
-        </g>
-        <use href="#pumpkin" x="0" y="0" transform="translate(110 452)"/>
-        <use href="#pumpkin" x="0" y="0" transform="translate(470 456) scale(.8)"/>
-        <use href="#pumpkin" x="0" y="0" transform="translate(300 470) scale(1.15)"/>
-        <rect x="0" y="482" width="600" height="18" fill="#0d0617"/>
-      </svg>
-    </div>
-  </div>
-  <div class="ground"></div>
+<div aria-hidden="true" class="leaves"></div>
+<div class="wrap">
+<div>
+<p class="kicker" data-i18n="t5">Indie Android games from Haifa, Israel</p>
+<h1><span class="h1t" data-i18n="t6">Bringing old-school fun back to mobile games.</span><span data-i18n="t7">Small studio. Big pumpkin energy.</span></h1>
+<p class="lead" data-i18n="t8">PumpkinBit Studios is a tiny independent studio. We make the kind of games we love to play ourselves — quick to pick up, hard to put down, and full of little jokes from our own lives.</p>
+<div class="btns">
+<a class="btn primary" data-i18n="t9" href="#games">See our games</a>
+<a class="btn ghost" data-i18n="t10" href="https://play.google.com/store/apps/details?id=pumpkinnight.saar.com" rel="noopener">Pumpkin Night on Google Play</a>
+</div>
+</div>
+<div aria-hidden="true" class="scene">
+<svg preserveaspectratio="xMidYMax meet" viewbox="0 0 600 500">
+<defs>
+<radialgradient cx="50%" cy="50%" id="moon" r="50%"><stop offset="0" stop-color="#fff6d8"></stop><stop offset=".7" stop-color="#ffe3a0"></stop><stop offset="1" stop-color="#f2c14e"></stop></radialgradient>
+<radialgradient cx="50%" cy="50%" id="halo" r="50%"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".45"></stop><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"></stop></radialgradient>
+<radialgradient cx="50%" cy="50%" id="glow" r="50%"><stop offset="0" stop-color="#ffb347" stop-opacity=".9"></stop><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"></stop></radialgradient>
+<lineargradient id="pk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffa23a"></stop><stop offset="1" stop-color="#d2600c"></stop></lineargradient>
+<g id="pumpkin">
+<ellipse cx="0" cy="34" fill="#000" opacity=".35" rx="46" ry="8"></ellipse>
+<circle cx="0" cy="0" fill="url(#glow)" r="58"></circle>
+<ellipse cx="-16" cy="4" fill="url(#pk)" rx="22" ry="28"></ellipse>
+<ellipse cx="16" cy="4" fill="url(#pk)" rx="22" ry="28"></ellipse>
+<ellipse cx="0" cy="4" fill="#ff9a2e" rx="20" ry="30"></ellipse>
+<path d="M-3 -24 q2 -14 10 -16" fill="none" stroke="#3f6b2a" stroke-linecap="round" stroke-width="6"></path>
+<path d="M-20 -4 l10 -8 l4 10z M20 -4 l-10 -8 l-4 10z" fill="#ffe27a"></path>
+<path d="M-22 12 q22 18 44 0 l-6 8 l-6 -5 l-6 7 l-6 -7 l-6 7 l-6 -5z" fill="#ffe27a"></path>
+</g>
+<g id="bat"><path d="M0 0 q-8 -10 -22 -6 q8 2 6 10 q-6 -4 -12 0 q10 2 10 10 q6 -8 18 -4 q12 -4 18 4 q0 -8 10 -10 q-6 -4 -12 0 q-2 -8 6 -10 q-14 -4 -22 6z" fill="#0d0617"></path></g>
+</defs>
+<circle cx="420" cy="120" fill="url(#halo)" r="140"></circle>
+<circle cx="420" cy="120" fill="url(#moon)" r="78"></circle>
+<circle cx="392" cy="100" fill="#f2c14e" opacity=".35" r="10"></circle><circle cx="440" cy="142" fill="#f2c14e" opacity=".3" r="14"></circle>
+<g fill="#fff3d0"><circle cx="70" cy="60" r="2"></circle><circle cx="160" cy="30" r="1.6"></circle><circle cx="250" cy="90" r="2"></circle><circle cx="560" cy="40" r="1.6"></circle><circle cx="300" cy="22" r="1.4"></circle><circle cx="530" cy="230" r="1.6"></circle><circle cx="40" cy="170" r="1.4"></circle></g>
+<use href="#bat" transform="scale(1)" x="300" y="70"></use>
+<use href="#bat" transform="translate(-80 -40) scale(1.2)" x="520" y="200"></use>
+<use href="#bat" transform="scale(.8) translate(40 0)" x="200" y="150"></use>
+<!-- hills -->
+<path d="M0 360 Q150 300 300 340 T600 320 V500 H0z" fill="#2e1645"></path>
+<path d="M0 410 Q180 370 330 400 T600 390 V500 H0z" fill="#1d0e2e"></path>
+<!-- house -->
+<g transform="translate(150 190)">
+<path d="M20 210 V96 L110 20 L200 96 V210z" fill="#140a20"></path>
+<path d="M10 102 L110 12 L210 102" fill="none" stroke="#0a0512" stroke-linejoin="round" stroke-width="16"></path>
+<rect fill="#140a20" height="50" width="22" x="150" y="30"></rect>
+<path d="M96 110 L110 98 L124 110 V140 H96z" fill="#ffb347"></path>
+<rect fill="#ffd27a" height="40" rx="4" width="40" x="44" y="128"></rect>
+<rect fill="#ffd27a" height="40" rx="4" width="40" x="138" y="128"></rect>
+<path d="M44 148 H84 M64 128 V168 M138 148 H178 M158 128 V168" stroke="#140a20" stroke-width="4"></path>
+<path d="M92 210 V172 a18 18 0 0 1 36 0 V210z" fill="#2e1645"></path>
+<circle cx="120" cy="190" fill="#f2c14e" r="2.5"></circle>
+<!-- cat on roof edge -->
+<g fill="#05020a" transform="translate(176 76)">
+<ellipse cx="0" cy="0" rx="14" ry="11"></ellipse><circle cx="10" cy="-12" r="8"></circle>
+<path d="M5 -18 l2 -9 l5 6z M13 -18 l4 -8 l3 8z"></path>
+<path d="M-12 2 q-18 -2 -14 -22" fill="none" stroke="#05020a" stroke-linecap="round" stroke-width="4"></path>
+<circle cx="12" cy="-12" fill="#ffe27a" r="1.6"></circle><circle cx="16" cy="-12" fill="#ffe27a" r="1.6"></circle>
+</g>
+</g>
+<!-- fence -->
+<g fill="#0d0617"><rect height="6" width="600" x="0" y="420"></rect><g id="pk2"></g></g>
+<g fill="#0d0617">
+<path d="M20 440 V410 l6 -8 l6 8 V440z M60 440 V410 l6 -8 l6 8 V440z M100 440 V410 l6 -8 l6 8 V440z M480 440 V410 l6 -8 l6 8 V440z M520 440 V410 l6 -8 l6 8 V440z M560 440 V410 l6 -8 l6 8 V440z"></path>
+</g>
+<use href="#pumpkin" transform="translate(110 452)" x="0" y="0"></use>
+<use href="#pumpkin" transform="translate(470 456) scale(.8)" x="0" y="0"></use>
+<use href="#pumpkin" transform="translate(300 470) scale(1.15)" x="0" y="0"></use>
+<rect fill="#0d0617" height="18" width="600" x="0" y="482"></rect>
+</svg>
+</div>
+</div>
+<div class="ground"></div>
 </header>
-
 <section class="promise band" id="promise">
-  <div class="wrap">
-    <h2>Fun first. Always.</h2>
-    <p class="sub">Our games are built for one thing: having a great time. You never have to pay to progress, and nothing interrupts the fun.</p>
-    <div class="pillars">
-      <div class="pillar"><span class="big">0</span><b>In-app purchases</b><span>Never. Not now, not later, not ever.</span></div>
-      <div class="pillar"><span class="big">0</span><b>Ads</b><span>Never. Nothing gets between you and the game.</span></div>
-      <div class="pillar price"><span class="big">$1</span><b>The full game, forever</b><span>One fixed, one-time price. Pay once, it's yours.</span></div>
-      <div class="pillar"><span class="big">100%</span><b>Fun</b><span>Every upgrade is earned by playing, never by paying.</span></div>
-    </div>
-  </div>
+<div class="wrap">
+<h2 data-i18n="t11">Fun first. Always.</h2>
+<p class="sub" data-i18n="t12">Our games are built for one thing: having a great time. You never have to pay to progress, and nothing interrupts the fun.</p>
+<div class="pillars">
+<div class="pillar"><span class="big">0</span><b data-i18n="t13">In-app purchases</b><span data-i18n="t14">Never. Not now, not later, not ever.</span></div>
+<div class="pillar"><span class="big">0</span><b data-i18n="t15">Ads</b><span data-i18n="t16">Never. Nothing gets between you and the game.</span></div>
+<div class="pillar price"><span class="big">$1</span><b data-i18n="t17">The full game, forever</b><span data-i18n="t18">One fixed, one-time price. Pay once, it's yours.</span></div>
+<div class="pillar"><span class="big">100%</span><b data-i18n="t19">Fun</b><span data-i18n="t20">Every upgrade is earned by playing, never by paying.</span></div>
+</div>
+</div>
 </section>
-
 <section class="games band" id="games">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <h2>Our games</h2>
-        <p>One of our games is already out on Google Play, and two more are in advanced development and coming soon. We make games in the genres we love most &mdash; from a Halloween survival shooter, through turn-based fantasy tactics, all the way to classic dungeon crawling in the spirit of the '90s games we grew up on.</p>
-      </div>
-    </div>
-
-    <h3 class="sec-head"><span class="dot live"></span>Out now on Google Play</h3>
-    <article class="feature">
-      <div class="art">
-        <div class="vwrap">
-          <video src="trailer.mp4" poster="pn-1.jpg" data-frames="pn-1.jpg,pn-2.jpg,pn-3.jpg,pn-4.jpg,pn-5.jpg,pn-6.jpg,pn-7.jpg,pn-8.jpg" playsinline preload="none" aria-label="Pumpkin Night trailer"></video>
-          <div class="vfade" aria-hidden="true"></div>
-          <button type="button" class="vplay" aria-label="Play trailer"><span></span></button>
-        </div>
-        <p class="vhint">Tap to play the trailer</p>
-      </div>
-      <div class="info">
-        <div class="tags"><span class="tag">Android</span><span class="tag">Out now</span><span class="tag">$1 · full game</span><span class="tag">No ads</span><span class="tag">No in-app purchases</span><span class="tag">Plays offline</span><span class="tag">English &amp; Hebrew</span></div>
-        <h3>Pumpkin Night</h3>
-        <p class="genre">Action Tower Defense with Roguelite Progression</p>
-        <p class="slogan">Defend. Fall. Upgrade. Come Back Stronger.</p>
-        <p>It's Halloween, the monsters are coming for the house, and only Saar — armed with a shotgun — and Belle, his loyal black cat, stand in their way. Hold the line until sunrise.</p>
-        <ul class="facts">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#f2c14e" stroke-width="2"/><path d="M12 7v5l3 2" stroke="#f2c14e" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Survive 15 minutes of night until the sun comes up</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 L12 4 L21 11 V20 H3z" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span>Build turrets and catapults, and repair the walls before they break</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span>Pick a new upgrade every level and build a crazy combo</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3" fill="none" stroke="#f2c14e" stroke-width="2"/><circle cx="16" cy="9" r="3" fill="none" stroke="#f2c14e" stroke-width="2"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M11 20c0-3 2.5-5 5-5s5 2 5 5" fill="none" stroke="#f2c14e" stroke-width="2"/></svg><span>Friends join the fight, crazy bosses crash the party</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L12 4 L20 20z" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/><path d="M12 11v4" stroke="#f2c14e" stroke-width="2" stroke-linecap="round"/></svg><span>Fall, spend your party points at the training camp, come back stronger</span></li>
-        </ul>
-        <a class="play" href="https://play.google.com/store/apps/details?id=pumpkinnight.saar.com" rel="noopener" aria-label="Get Pumpkin Night on Google Play">
-          <svg width="28" height="30" viewBox="0 0 28 30" aria-hidden="true"><path d="M2 1 L16 15 L2 29z" fill="#00d26a"/><path d="M2 1 L21 11.5 L16 15z" fill="#ffd400"/><path d="M2 29 L21 18.5 L16 15z" fill="#ff3d57"/><path d="M21 11.5 L27 15 L21 18.5 L16 15z" fill="#3b9cff"/></svg>
-          <span><small>GET IT ON</small><b>Google Play</b></span>
-        </a>
-      </div>
-    </article>
-
-
-    <h3 class="sec-head soon-head"><span class="dot"></span>Coming soon</h3>
-    <p class="sec-sub">Trailers are ready, the games are almost there. Both will launch at the same $1 price.</p>
-    <article class="feature next">
-      <div class="art">
-        <div class="vwrap">
-          <video src="moonlight-trailer.mp4" poster="mr-1.jpg" data-frames="mr-1.jpg,mr-2.jpg,mr-3.jpg,mr-4.jpg,mr-5.jpg,mr-6.jpg,mr-7.jpg,mr-8.jpg" playsinline preload="none" aria-label="Moonlight Riders trailer"></video>
-          <div class="vfade" aria-hidden="true"></div>
-          <button type="button" class="vplay" aria-label="Play trailer"><span></span></button>
-        </div>
-        <p class="vhint">Tap to play the trailer</p>
-      </div>
-      <div class="info">
-        <div class="tags"><span class="tag">Android</span><span class="tag hot">Coming soon</span><span class="tag">$1 · full game</span><span class="tag">No ads</span><span class="tag">No in-app purchases</span><span class="tag">Plays offline</span><span class="tag">English &amp; Hebrew</span></div>
-        <h3>Moonlight Riders</h3>
-        <p class="genre">Turn-Based Fantasy Tactics Roguelite</p>
-        <p class="slogan">Lead your army. Outsmart the battlefield. Slay the boss.</p>
-        <p>Ride out under the moon at the head of a small army. Battle across a branching map of five lands, grow your troops, and outthink every enemy on the grid.</p>
-        <ul class="facts">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18 L5 8 L9.5 12 L12 6 L14.5 12 L19 8 L21 18z" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span>Lead a hero and an army of five unit stacks into tactical grid battles</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span>Cast spells, find magic items, and unlock new heroes, elite units and spells as you rise in rank</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6 L9 4 L15 6 L21 4 V18 L15 20 L9 18 L3 20z M9 4 V18 M15 6 V20" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span>Five lands, each with its own boss, music and monsters</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L20 6 V12 C20 16.5 16.5 19.5 12 21 C7.5 19.5 4 16.5 4 12 V6z" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span>Shops, upgrade shrines and random events on every run</span></li>
-        </ul>
-        <span class="play soonbtn" aria-label="Coming soon to Google Play"><span><small>COMING SOON TO</small><b>Google Play</b></span></span>
-      </div>
-    </article>
-
-    <article class="feature next">
-      <div class="art">
-        <div class="vwrap">
-          <video src="fourtorches-trailer.mp4" poster="ft-1.jpg" data-frames="ft-1.jpg,ft-2.jpg,ft-3.jpg,ft-4.jpg,ft-5.jpg,ft-6.jpg,ft-7.jpg,ft-8.jpg" playsinline preload="none" aria-label="Four Torches trailer"></video>
-          <div class="vfade" aria-hidden="true"></div>
-          <button type="button" class="vplay" aria-label="Play trailer"><span></span></button>
-        </div>
-        <p class="vhint">Tap to play the trailer</p>
-      </div>
-      <div class="info">
-        <div class="tags"><span class="tag">Android</span><span class="tag hot">Coming soon</span><span class="tag">$1 · full game</span><span class="tag">No ads</span><span class="tag">No in-app purchases</span><span class="tag">Plays offline</span><span class="tag">English &amp; Hebrew</span></div>
-        <h3>Four Torches</h3>
-        <p class="genre">First-Person Dungeon Crawler RPG</p>
-        <p class="slogan">Four heroes. Four torches. One very deep dungeon.</p>
-        <p>A love letter to the classic dungeon crawlers of the '90s, in beautiful modern pixel art. Swipe your way through dark corridors, one step at a time.</p>
-        <ul class="facts">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3" fill="none" stroke="#f2c14e" stroke-width="2"/><circle cx="16" cy="9" r="3" fill="none" stroke="#f2c14e" stroke-width="2"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M11 20c0-3 2.5-5 5-5s5 2 5 5" fill="none" stroke="#f2c14e" stroke-width="2"/></svg><span>Build your own party of four — race and class really matter</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 2.5 3 4 3 6a3 3 0 0 1-6 0c0-2 1-3.5 3-6z M10 13 h4 l-1 8 h-2z" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span>Turn-based combat with front-line fighters and back-row casters</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4" fill="none" stroke="#f2c14e" stroke-width="2"/><path d="M12 12 H21 M18 12 V15 M21 12 V15" stroke="#f2c14e" stroke-width="2" stroke-linecap="round"/></svg><span>Levers, pressure plates, secret walls and locked doors</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6 L9 4 L15 6 L21 4 V18 L15 20 L9 18 L3 20z M9 4 V18 M15 6 V20" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span>Three worlds, three floors each, and a boss waiting at the bottom</span></li>
-        </ul>
-        <span class="play soonbtn" aria-label="Coming soon to Google Play"><span><small>COMING SOON TO</small><b>Google Play</b></span></span>
-      </div>
-    </article>
-  </div>
+<div class="wrap">
+<div class="head">
+<div>
+<h2 data-i18n="t21">Our games</h2>
+<p data-i18n="t22">One of our games is already out on Google Play, and two more are in advanced development and coming soon. We make games in the genres we love most — from a Halloween survival shooter, through turn-based fantasy tactics, all the way to classic dungeon crawling in the spirit of the '90s games we grew up on.</p>
+</div>
+</div>
+<h3 class="sec-head"><span class="dot live"></span><span data-i18n="t80">Out now on Google Play</span></h3>
+<article class="feature">
+<div class="art">
+<div class="vwrap">
+<video aria-label="Pumpkin Night trailer" data-frames="pn-1.jpg,pn-2.jpg,pn-3.jpg,pn-4.jpg,pn-5.jpg,pn-6.jpg,pn-7.jpg,pn-8.jpg" data-i18n-aria="t74" playsinline="" poster="pn-1.jpg" preload="none" src="trailer.mp4"></video>
+<div aria-hidden="true" class="vfade"></div>
+<button aria-label="Play trailer" class="vplay" data-i18n-aria="t75" type="button"><span></span></button>
+</div>
+<p class="vhint" data-i18n="t23">Tap to play the trailer</p>
+</div>
+<div class="info">
+<div class="tags"><span class="tag">Android</span><span class="tag" data-i18n="t24">Out now</span><span class="tag" data-i18n="t25">$1 · full game</span><span class="tag" data-i18n="t26">No ads</span><span class="tag" data-i18n="t27">No in-app purchases</span><span class="tag" data-i18n="t28">Plays offline</span><span class="tag" data-i18n="t29">English · Hebrew · Arabic · Russian</span></div>
+<h3>Pumpkin Night</h3>
+<p class="genre" data-i18n="t30">Action Tower Defense with Roguelite Progression</p>
+<p class="slogan" data-i18n="t31">Defend. Fall. Upgrade. Come Back Stronger.</p>
+<p data-i18n="t32">It's Halloween, the monsters are coming for the house, and only Saar — armed with a shotgun — and Belle, his loyal black cat, stand in their way. Hold the line until sunrise.</p>
+<ul class="facts">
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="12" cy="12" fill="none" r="9" stroke="#f2c14e" stroke-width="2"></circle><path d="M12 7v5l3 2" fill="none" stroke="#f2c14e" stroke-linecap="round" stroke-width="2"></path></svg><span data-i18n="t33">Survive 15 minutes of night until the sun comes up</span></li>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 11 L12 4 L21 11 V20 H3z" fill="none" stroke="#f2c14e" stroke-linejoin="round" stroke-width="2"></path></svg><span data-i18n="t34">Build turrets and catapults, and repair the walls before they break</span></li>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 3 l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z" fill="none" stroke="#f2c14e" stroke-linejoin="round" stroke-width="2"></path></svg><span data-i18n="t35">Pick a new upgrade every level and build a crazy combo</span></li>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="8" cy="9" fill="none" r="3" stroke="#f2c14e" stroke-width="2"></circle><circle cx="16" cy="9" fill="none" r="3" stroke="#f2c14e" stroke-width="2"></circle><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M11 20c0-3 2.5-5 5-5s5 2 5 5" fill="none" stroke="#f2c14e" stroke-width="2"></path></svg><span data-i18n="t36">Friends join the fight, crazy bosses crash the party</span></li>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 20 L12 4 L20 20z" fill="none" stroke="#f2c14e" stroke-linejoin="round" stroke-width="2"></path><path d="M12 11v4" stroke="#f2c14e" stroke-linecap="round" stroke-width="2"></path></svg><span data-i18n="t37">Fall, spend your party points at the training camp, come back stronger</span></li>
+</ul>
+<a aria-label="Get Pumpkin Night on Google Play" class="play" data-i18n-aria="t76" href="https://play.google.com/store/apps/details?id=pumpkinnight.saar.com" rel="noopener">
+<svg aria-hidden="true" height="30" viewbox="0 0 28 30" width="28"><path d="M2 1 L16 15 L2 29z" fill="#00d26a"></path><path d="M2 1 L21 11.5 L16 15z" fill="#ffd400"></path><path d="M2 29 L21 18.5 L16 15z" fill="#ff3d57"></path><path d="M21 11.5 L27 15 L21 18.5 L16 15z" fill="#3b9cff"></path></svg>
+<span><small data-i18n="t38">GET IT ON</small><b>Google Play</b></span>
+</a>
+</div>
+</article>
+<h3 class="sec-head soon-head"><span class="dot"></span><span data-i18n="t40">Coming soon</span></h3>
+<p class="sec-sub" data-i18n="t39">Trailers are ready, the games are almost there. Both will launch at the same $1 price.</p>
+<article class="feature next">
+<div class="art">
+<div class="vwrap">
+<video aria-label="Moonlight Riders trailer" data-frames="mr-1.jpg,mr-2.jpg,mr-3.jpg,mr-4.jpg,mr-5.jpg,mr-6.jpg,mr-7.jpg,mr-8.jpg" data-i18n-aria="t77" playsinline="" poster="mr-1.jpg" preload="none" src="moonlight-trailer.mp4"></video>
+<div aria-hidden="true" class="vfade"></div>
+<button aria-label="Play trailer" class="vplay" data-i18n-aria="t75" type="button"><span></span></button>
+</div>
+<p class="vhint" data-i18n="t23">Tap to play the trailer</p>
+</div>
+<div class="info">
+<div class="tags"><span class="tag">Android</span><span class="tag hot" data-i18n="t40">Coming soon</span><span class="tag" data-i18n="t25">$1 · full game</span><span class="tag" data-i18n="t26">No ads</span><span class="tag" data-i18n="t27">No in-app purchases</span><span class="tag" data-i18n="t28">Plays offline</span><span class="tag" data-i18n="t29">English · Hebrew · Arabic · Russian</span></div>
+<h3>Moonlight Riders</h3>
+<p class="genre" data-i18n="t41">Turn-Based Fantasy Tactics Roguelite</p>
+<p class="slogan" data-i18n="t42">Lead your army. Outsmart the battlefield. Slay the boss.</p>
+<p data-i18n="t43">Ride out under the moon at the head of a small army. Battle across a branching map of five lands, grow your troops, and outthink every enemy on the grid.</p>
+<ul class="facts">
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 18 L5 8 L9.5 12 L12 6 L14.5 12 L19 8 L21 18z" fill="none" stroke="#f2c14e" stroke-linejoin="round" stroke-width="2"></path></svg><span data-i18n="t44">Lead a hero and an army of five unit stacks into tactical grid battles</span></li>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 3 l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z" fill="none" stroke="#f2c14e" stroke-linejoin="round" stroke-width="2"></path></svg><span data-i18n="t45">Cast spells, find magic items, and unlock new heroes, elite units and spells as you rise in rank</span></li>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 6 L9 4 L15 6 L21 4 V18 L15 20 L9 18 L3 20z M9 4 V18 M15 6 V20" fill="none" stroke="#f2c14e" stroke-linejoin="round" stroke-width="2"></path></svg><span data-i18n="t46">Five lands, each with its own boss, music and monsters</span></li>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 3 L20 6 V12 C20 16.5 16.5 19.5 12 21 C7.5 19.5 4 16.5 4 12 V6z" fill="none" stroke="#f2c14e" stroke-linejoin="round" stroke-width="2"></path></svg><span data-i18n="t47">Shops, upgrade shrines and random events on every run</span></li>
+</ul>
+<span aria-label="Coming soon to Google Play" class="play soonbtn" data-i18n-aria="t78"><span><small data-i18n="t48">COMING SOON TO</small><b>Google Play</b></span></span>
+</div>
+</article>
+<article class="feature next">
+<div class="art">
+<div class="vwrap">
+<video aria-label="Four Torches trailer" data-frames="ft-1.jpg,ft-2.jpg,ft-3.jpg,ft-4.jpg,ft-5.jpg,ft-6.jpg,ft-7.jpg,ft-8.jpg" data-i18n-aria="t79" playsinline="" poster="ft-1.jpg" preload="none" src="fourtorches-trailer.mp4"></video>
+<div aria-hidden="true" class="vfade"></div>
+<button aria-label="Play trailer" class="vplay" data-i18n-aria="t75" type="button"><span></span></button>
+</div>
+<p class="vhint" data-i18n="t23">Tap to play the trailer</p>
+</div>
+<div class="info">
+<div class="tags"><span class="tag">Android</span><span class="tag hot" data-i18n="t40">Coming soon</span><span class="tag" data-i18n="t25">$1 · full game</span><span class="tag" data-i18n="t26">No ads</span><span class="tag" data-i18n="t27">No in-app purchases</span><span class="tag" data-i18n="t28">Plays offline</span><span class="tag" data-i18n="t29">English · Hebrew · Arabic · Russian</span></div>
+<h3>Four Torches</h3>
+<p class="genre" data-i18n="t49">First-Person Dungeon Crawler RPG</p>
+<p class="slogan" data-i18n="t50">Four heroes. Four torches. One very deep dungeon.</p>
+<p data-i18n="t51">A love letter to the classic dungeon crawlers of the '90s, in beautiful modern pixel art. Swipe your way through dark corridors, one step at a time.</p>
+<ul class="facts">
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="8" cy="9" fill="none" r="3" stroke="#f2c14e" stroke-width="2"></circle><circle cx="16" cy="9" fill="none" r="3" stroke="#f2c14e" stroke-width="2"></circle><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M11 20c0-3 2.5-5 5-5s5 2 5 5" fill="none" stroke="#f2c14e" stroke-width="2"></path></svg><span data-i18n="t52">Build your own party of four — race and class really matter</span></li>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 3c2 2.5 3 4 3 6a3 3 0 0 1-6 0c0-2 1-3.5 3-6z M10 13 h4 l-1 8 h-2z" fill="none" stroke="#f2c14e" stroke-linejoin="round" stroke-width="2"></path></svg><span data-i18n="t53">Turn-based combat with front-line fighters and back-row casters</span></li>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="8" cy="12" fill="none" r="4" stroke="#f2c14e" stroke-width="2"></circle><path d="M12 12 H21 M18 12 V15 M21 12 V15" stroke="#f2c14e" stroke-linecap="round" stroke-width="2"></path></svg><span data-i18n="t54">Levers, pressure plates, secret walls and locked doors</span></li>
+<li><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 6 L9 4 L15 6 L21 4 V18 L15 20 L9 18 L3 20z M9 4 V18 M15 6 V20" fill="none" stroke="#f2c14e" stroke-linejoin="round" stroke-width="2"></path></svg><span data-i18n="t55">Three worlds, three floors each, and a boss waiting at the bottom</span></li>
+</ul>
+<span aria-label="Coming soon to Google Play" class="play soonbtn" data-i18n-aria="t78"><span><small data-i18n="t48">COMING SOON TO</small><b>Google Play</b></span></span>
+</div>
+</article>
+</div>
 </section>
-
 <section class="about band" id="about">
-  <div class="wrap">
-    <div>
-      <h2>A studio born from Halloween parties</h2>
-      <p>PumpkinBit Studios started the way the best things do — with friends, a few too many jack-o'-lanterns, and a story worth telling. Our first game grew straight out of the Halloween nights we used to host in Haifa.</p>
-      <p>We're a small team that builds games at night and on weekends, because we can't stop. Every game we make carries our pumpkin on the opening screen — that's our promise it was made with care.</p>
-    </div>
-    <div class="values">
-      <div class="value"><b>Made to be played</b><span>Short sessions, real challenge, and that "one more run" feeling.</span></div>
-      <div class="value"><b>Plays anywhere</b><span>No internet needed. Play on the bus, on a plane, or in a power outage.</span></div>
-      <div class="value"><b>Personal</b><span>Our friends, our pets and our in-jokes live inside our games.</span></div>
-    </div>
-  </div>
+<div class="wrap">
+<div>
+<h2 data-i18n="t56">A studio born from Halloween parties</h2>
+<p data-i18n="t57">PumpkinBit Studios started the way the best things do — with friends, a few too many jack-o'-lanterns, and a story worth telling. Our first game grew straight out of the Halloween nights we used to host in Haifa.</p>
+<p data-i18n="t58">We're a small team that builds games at night and on weekends, because we can't stop. Every game we make carries our pumpkin on the opening screen — that's our promise it was made with care.</p>
+</div>
+<div class="values">
+<div class="value"><b data-i18n="t59">Made to be played</b><span data-i18n="t60">Short sessions, real challenge, and that "one more run" feeling.</span></div>
+<div class="value"><b data-i18n="t61">Speaks your language</b><span data-i18n="t62">Every one of our games is translated into Hebrew, Arabic and Russian, the three languages spoken across Israel, alongside English.</span></div>
+<div class="value"><b data-i18n="t63">Plays anywhere</b><span data-i18n="t64">No internet needed. Play on the bus, on a plane, or in a power outage.</span></div>
+<div class="value"><b data-i18n="t65">Personal</b><span data-i18n="t66">Our friends, our pets and our in-jokes live inside our games.</span></div>
+</div>
+</div>
 </section>
-
 <section class="support band" id="support">
-  <div class="wrap">
-    <div>
-      <h2>Like what we make?</h2>
-      <p>Buying our games keeps the lights on. If you want to go a step further, a coffee goes a long way at 2 a.m.</p>
-    </div>
-    <a class="btn" href="https://ko-fi.com/saar2192" rel="noopener">Buy us a coffee on Ko-fi</a>
-  </div>
+<div class="wrap">
+<div>
+<h2 data-i18n="t67">Like what we make?</h2>
+<p data-i18n="t68">Buying our games keeps the lights on. If you want to go a step further, a coffee goes a long way at 2 a.m.</p>
+</div>
+<a class="btn" data-i18n="t69" href="https://ko-fi.com/saar2192" rel="noopener">Buy us a coffee on Ko-fi</a>
+</div>
 </section>
-
 <footer>
-  <div class="wrap">
-    <span>© <span id="yr">2026</span> PumpkinBit Studios · Haifa, Israel</span>
-    <span><a href="#games">Games</a> · <a href="#about">About</a> · <a href="https://ko-fi.com/saar2192" rel="noopener">Ko-fi</a></span>
-  </div>
+<div class="wrap">
+<span>© <span id="yr">2026</span> PumpkinBit Studios · <span data-i18n="t70">Haifa, Israel</span></span>
+<span><a data-i18n="t1" href="#games">Games</a> · <a data-i18n="t3" href="#about">About</a> · <a href="https://ko-fi.com/saar2192" rel="noopener">Ko-fi</a></span>
+</div>
 </footer>
-
 <script>
 {
+  const I18N = {"he": {"t1": "משחקים", "t2": "ההבטחה שלנו", "t3": "עלינו", "t4": "תמיכה", "t5": "משחקי אנדרואיד עצמאיים מחיפה, ישראל", "t6": "מחזירים את הכיף של פעם למשחקים בטלפון.", "t7": "סטודיו קטן. אנרגיית דלעת גדולה.", "t8": "פאמפקין־ביט סטודיוס הוא סטודיו עצמאי קטנטן. אנחנו עושים את המשחקים שאנחנו בעצמנו אוהבים לשחק: קל להתחיל, קשה להפסיק, ומלאים בבדיחות קטנות מהחיים שלנו.", "t9": "למשחקים שלנו", "t10": "Pumpkin Night בגוגל פליי", "t11": "קודם כול כיף. תמיד.", "t12": "המשחקים שלנו נבנו בשביל דבר אחד: ליהנות. אף פעם לא צריך לשלם כדי להתקדם, ושום דבר לא קוטע את הכיף.", "t13": "רכישות בתוך המשחק", "t14": "אף פעם. לא עכשיו, לא אחר כך, לעולם לא.", "t15": "פרסומות", "t16": "אף פעם. שום דבר לא עומד בינך לבין המשחק.", "t17": "המשחק המלא, לתמיד", "t18": "מחיר אחד, קבוע וחד־פעמי. משלמים פעם אחת, והוא שלך.", "t19": "כיף", "t20": "כל שדרוג משיגים במשחק, אף פעם לא בכסף.", "t21": "המשחקים שלנו", "t22": "אחד המשחקים שלנו כבר בגוגל פליי, ועוד שניים נמצאים בפיתוח מתקדם ויגיעו בקרוב. אנחנו עושים משחקים בז'אנרים שהכי אהובים עלינו: ממשחק יריות והישרדות של האלווין, דרך טקטיקה בתורות בעולם פנטזיה, ועד מבוכים בסגנון הקלאסי של משחקי שנות ה־90 שגדלנו עליהם.", "t23": "לחצו כדי לנגן את הטריילר", "t24": "זמין עכשיו", "t25": "$1 · המשחק המלא", "t26": "בלי פרסומות", "t27": "בלי רכישות בתוך המשחק", "t28": "עובד בלי אינטרנט", "t29": "אנגלית · עברית · ערבית · רוסית", "t30": "הגנת מגדלים ואקשן עם התקדמות רוגלייט", "t31": "מגינים. נופלים. משתדרגים. חוזרים חזקים יותר.", "t32": "ליל האלווין, המפלצות באות על הבית, ורק סער עם רובה הציד ובל, החתולה השחורה והנאמנה שלו, עומדים בדרכן. תחזיקו מעמד עד הזריחה.", "t33": "שורדים 15 דקות של לילה עד שהשמש עולה", "t34": "בונים צריחים ומקלעות, ומתקנים את הקירות לפני שהם נשברים", "t35": "בוחרים שדרוג חדש בכל שלב ובונים קומבו מטורף", "t36": "חברים מצטרפים לקרב, ובוסים מטורפים מתפרצים למסיבה", "t37": "נופלים, מוציאים את נקודות המסיבה במחנה האימונים, וחוזרים חזקים יותר", "t38": "השיגו ב־", "t39": "הטריילרים מוכנים, המשחקים כמעט שם. שניהם ייצאו באותו מחיר של דולר אחד.", "t40": "בקרוב", "t41": "טקטיקת פנטזיה בתורות, רוגלייט", "t42": "הובילו את הצבא. גברו בתבונה על שדה הקרב. הביסו את הבוס.", "t43": "צאו לדרך תחת אור הירח בראש צבא קטן. הילחמו לאורך מפה מתפצלת של חמש ארצות, חזקו את הכוחות שלכם, ותחמנו כל אויב על הלוח.", "t44": "מובילים גיבור וצבא של חמש יחידות לקרבות טקטיים על לוח", "t45": "מטילים לחשים, מוצאים חפצי קסם, ופותחים גיבורים, יחידות עילית ולחשים חדשים כשעולים בדרגה", "t46": "חמש ארצות, ולכל אחת בוס, מוזיקה ומפלצות משלה", "t47": "חנויות, מקדשי שדרוג ואירועים אקראיים בכל מסע", "t48": "בקרוב ב־", "t49": "משחק תפקידים במבוכים בגוף ראשון", "t50": "ארבעה גיבורים. ארבעה לפידים. מבוך אחד עמוק מאוד.", "t51": "מכתב אהבה למשחקי המבוכים הקלאסיים של שנות ה־90, בפיקסל־ארט מודרני ויפהפה. מחליקים את הדרך במסדרונות חשוכים, צעד אחר צעד.", "t52": "בונים חבורה משלכם של ארבעה, וגזע ומקצוע באמת משנים", "t53": "קרבות בתורות עם לוחמים בשורה הקדמית ומטילי לחשים מאחור", "t54": "מנופים, לוחות לחץ, קירות סודיים ודלתות נעולות", "t55": "שלושה עולמות, שלוש קומות בכל אחד, ובוס שמחכה בתחתית", "t56": "סטודיו שנולד ממסיבות האלווין", "t57": "פאמפקין־ביט סטודיוס התחיל כמו שהדברים הכי טובים מתחילים: עם חברים, קצת יותר מדי פנסי דלעת, וסיפור ששווה לספר. המשחק הראשון שלנו צמח ישר מתוך לילות האלווין שהיינו עושים בחיפה.", "t58": "אנחנו צוות קטן שבונה משחקים בלילות ובסופי שבוע, כי אנחנו פשוט לא מסוגלים להפסיק. בכל משחק שלנו הדלעת שלנו מופיעה במסך הפתיחה, וזו ההבטחה שלנו שהוא נעשה באהבה.", "t59": "נועד לשחק בו", "t60": "סשנים קצרים, אתגר אמיתי, והתחושה של \"עוד סיבוב אחד\".", "t61": "מדבר בשפה שלך", "t62": "כל המשחקים שלנו מתורגמים לעברית, לערבית ולרוסית, שלוש השפות שמדברים בהן בישראל, לצד אנגלית.", "t63": "משחקים בכל מקום", "t64": "לא צריך אינטרנט. אפשר לשחק באוטובוס, במטוס או בהפסקת חשמל.", "t65": "אישי", "t66": "החברים שלנו, חיות המחמד שלנו והבדיחות הפרטיות שלנו חיים בתוך המשחקים.", "t67": "אוהבים את מה שאנחנו עושים?", "t68": "כל משחק שקונים עוזר לנו להמשיך. ואם בא לכם לעשות עוד צעד, קפה עושה פלאים בשתיים בלילה.", "t69": "קנו לנו קפה ב־Ko-fi", "t70": "חיפה, ישראל", "t71": "ראשי", "t72": "פאמפקין־ביט סטודיוס, דף הבית", "t73": "PumpkinBit Studios", "t74": "הטריילר של Pumpkin Night", "t75": "נגן טריילר", "t76": "Pumpkin Night בגוגל פליי", "t77": "הטריילר של Moonlight Riders", "t78": "בקרוב בגוגל פליי", "t79": "הטריילר של Four Torches", "t80": "זמין עכשיו בגוגל פליי"}, "ar": {"t1": "الألعاب", "t2": "وعدنا", "t3": "من نحن", "t4": "ادعمنا", "t5": "ألعاب أندرويد مستقلة من حيفا، إسرائيل", "t6": "نُعيد متعة الزمن الجميل إلى ألعاب الهاتف.", "t7": "استوديو صغير. طاقة يقطين كبيرة.", "t8": "بامبكين بِت ستوديوز استوديو مستقل صغير جدًا. نصنع الألعاب التي نحب أن نلعبها بأنفسنا: سهلة البدء، صعبة التوقف، ومليئة بنكات صغيرة من حياتنا.", "t9": "شاهد ألعابنا", "t10": "Pumpkin Night على Google Play", "t11": "المتعة أولًا. دائمًا.", "t12": "صُنعت ألعابنا لهدف واحد: أن تستمتع. لن تضطر أبدًا إلى الدفع لتتقدم، ولا شيء يقطع المتعة.", "t13": "مشتريات داخل اللعبة", "t14": "أبدًا. لا الآن، ولا لاحقًا، ولا في أي وقت.", "t15": "إعلانات", "t16": "أبدًا. لا شيء يقف بينك وبين اللعبة.", "t17": "اللعبة كاملة، إلى الأبد", "t18": "سعر واحد ثابت يُدفع مرة واحدة. تدفع مرة، وتصبح لك.", "t19": "متعة", "t20": "كل ترقية تكسبها باللعب، لا بالدفع.", "t21": "ألعابنا", "t22": "إحدى ألعابنا متوفرة الآن على Google Play، واثنتان أخريان في مرحلة تطوير متقدمة وستصدران قريبًا. نصنع ألعابًا من الأنواع التي نحبها أكثر: من لعبة تصويب وبقاء بأجواء الهالوين، مرورًا بتكتيكات خيالية بنظام الأدوار، وصولًا إلى استكشاف الزنزانات الكلاسيكي بروح ألعاب التسعينيات التي كبرنا عليها.", "t23": "اضغط لتشغيل العرض الدعائي", "t24": "متوفرة الآن", "t25": "‎$1 · اللعبة كاملة", "t26": "بدون إعلانات", "t27": "بدون مشتريات داخل اللعبة", "t28": "تعمل بدون إنترنت", "t29": "الإنجليزية · العبرية · العربية · الروسية", "t30": "دفاع أبراج وأكشن مع تقدّم بأسلوب روغلايت", "t31": "دافِع. اسقط. طوِّر. عُد أقوى.", "t32": "إنها ليلة الهالوين، والوحوش قادمة نحو البيت، ولا يقف في طريقها إلا ساعر ببندقيته، وبيل قطته السوداء الوفية. اصمد حتى شروق الشمس.", "t33": "انجُ 15 دقيقة من الليل حتى تشرق الشمس", "t34": "ابنِ الأبراج والمنجنيقات، وأصلح الجدران قبل أن تنهار", "t35": "اختر ترقية جديدة في كل مستوى وابنِ تركيبة مجنونة", "t36": "الأصدقاء ينضمون إلى المعركة، وزعماء مجانين يقتحمون الحفلة", "t37": "اسقط، أنفق نقاط الحفلة في معسكر التدريب، وعُد أقوى", "t38": "احصل عليها من", "t39": "العروض الدعائية جاهزة، والألعاب على وشك الصدور. كلتاهما ستصدر بنفس السعر: دولار واحد.", "t40": "قريبًا", "t41": "تكتيكات خيالية بنظام الأدوار، روغلايت", "t42": "قُد جيشك. تفوّق في ساحة المعركة. اهزم الزعيم.", "t43": "انطلق تحت ضوء القمر على رأس جيش صغير. قاتل عبر خريطة متفرعة من خمس ممالك، وقوِّ قواتك، وتفوّق بذكائك على كل عدو في الساحة.", "t44": "قُد بطلًا وجيشًا من خمس وحدات في معارك تكتيكية على شبكة", "t45": "ألقِ التعاويذ، واعثر على أدوات سحرية، وافتح أبطالًا ووحدات نخبة وتعاويذ جديدة كلما ارتقيت في الرتبة", "t46": "خمس ممالك، لكل منها زعيمها وموسيقاها ووحوشها", "t47": "متاجر، ومزارات ترقية، وأحداث عشوائية في كل رحلة", "t48": "قريبًا على", "t49": "لعبة تقمّص أدوار لاستكشاف الزنزانات من منظور الشخص الأول", "t50": "أربعة أبطال. أربعة مشاعل. زنزانة واحدة عميقة جدًا.", "t51": "رسالة حب إلى ألعاب الزنزانات الكلاسيكية في التسعينيات، بفن بكسل حديث وجميل. اسحب بإصبعك لتشق طريقك في ممرات مظلمة، خطوة بخطوة.", "t52": "كوّن فريقك الخاص من أربعة أبطال، فالعِرق والمهنة يُحدثان فرقًا حقيقيًا", "t53": "قتال بنظام الأدوار مع مقاتلين في الصف الأمامي وسحرة في الصف الخلفي", "t54": "رافعات، وألواح ضغط، وجدران سرية، وأبواب مقفلة", "t55": "ثلاثة عوالم، في كل منها ثلاثة طوابق، وزعيم ينتظر في الأسفل", "t56": "استوديو وُلد من حفلات الهالوين", "t57": "بدأ بامبكين بِت ستوديوز كما تبدأ أجمل الأشياء: مع الأصدقاء، وعدد زائد قليلًا من فوانيس اليقطين، وقصة تستحق أن تُروى. لعبتنا الأولى خرجت مباشرة من ليالي الهالوين التي كنا نقيمها في حيفا.", "t58": "نحن فريق صغير يصنع الألعاب في الليالي وعطلات نهاية الأسبوع، لأننا ببساطة لا نستطيع التوقف. كل لعبة نصنعها تحمل يقطينتنا على شاشة البداية، وهذا وعدنا بأنها صُنعت بعناية.", "t59": "صُنعت لتُلعب", "t60": "جلسات قصيرة، وتحدٍّ حقيقي، وذلك الشعور بـ\"جولة أخرى فقط\".", "t61": "تتحدث لغتك", "t62": "كل ألعابنا مترجمة إلى العبرية والعربية والروسية، اللغات الثلاث التي يتحدثها الناس في إسرائيل، إلى جانب الإنجليزية.", "t63": "العب في أي مكان", "t64": "لا حاجة إلى الإنترنت. العب في الحافلة، أو في الطائرة، أو أثناء انقطاع الكهرباء.", "t65": "شخصية", "t66": "أصدقاؤنا وحيواناتنا الأليفة ونكاتنا الخاصة تعيش داخل ألعابنا.", "t67": "هل يعجبك ما نصنعه؟", "t68": "شراء ألعابنا يساعدنا على الاستمرار. وإذا أردت أن تخطو خطوة أبعد، فكوب قهوة يصنع العجائب في الثانية فجرًا.", "t69": "اشترِ لنا قهوة على Ko-fi", "t70": "حيفا، إسرائيل", "t71": "الرئيسية", "t72": "الصفحة الرئيسية لبامبكين بِت ستوديوز", "t73": "PumpkinBit Studios", "t74": "العرض الدعائي للعبة Pumpkin Night", "t75": "تشغيل العرض الدعائي", "t76": "Pumpkin Night على Google Play", "t77": "العرض الدعائي للعبة Moonlight Riders", "t78": "قريبًا على Google Play", "t79": "العرض الدعائي للعبة Four Torches", "t80": "متوفرة الآن على Google Play"}, "ru": {"t1": "Игры", "t2": "Наше обещание", "t3": "О нас", "t4": "Поддержать", "t5": "Инди-игры для Android из Хайфы, Израиль", "t6": "Возвращаем в мобильные игры то самое веселье из детства.", "t7": "Маленькая студия. Большая тыквенная энергия.", "t8": "PumpkinBit Studios — крошечная независимая студия. Мы делаем такие игры, в которые сами любим играть: легко начать, трудно оторваться, и в них полно маленьких шуток из нашей жизни.", "t9": "Наши игры", "t10": "Pumpkin Night в Google Play", "t11": "Сначала веселье. Всегда.", "t12": "Наши игры созданы ради одного — чтобы вам было весело. Вам никогда не придётся платить, чтобы продвинуться, и ничто не прерывает игру.", "t13": "Покупок в игре", "t14": "Никогда. Ни сейчас, ни потом, ни когда-либо.", "t15": "Рекламы", "t16": "Никогда. Ничто не встанет между вами и игрой.", "t17": "Полная игра навсегда", "t18": "Одна фиксированная разовая цена. Заплатили один раз — игра ваша.", "t19": "Веселья", "t20": "Каждое улучшение зарабатывается игрой, а не деньгами.", "t21": "Наши игры", "t22": "Одна из наших игр уже вышла в Google Play, а ещё две на поздней стадии разработки и скоро выйдут. Мы делаем игры в жанрах, которые любим больше всего: от хэллоуинского шутера на выживание через пошаговую тактику в фэнтезийном мире до классических походов по подземельям в духе игр 90-х, на которых мы выросли.", "t23": "Нажмите, чтобы посмотреть трейлер", "t24": "Уже вышла", "t25": "$1 · полная игра", "t26": "Без рекламы", "t27": "Без покупок в игре", "t28": "Работает без интернета", "t29": "Английский · Иврит · Арабский · Русский", "t30": "Экшен Tower Defense с прогрессией в стиле рогалика", "t31": "Защищайся. Падай. Прокачивайся. Возвращайся сильнее.", "t32": "Хэллоуин, монстры идут на дом, и только Саар с дробовиком и Белль, его верная чёрная кошка, стоят у них на пути. Продержитесь до рассвета.", "t33": "Переживите 15 минут ночи до восхода солнца", "t34": "Стройте турели и катапульты и чините стены, пока они не рухнули", "t35": "Выбирайте новое улучшение на каждом уровне и собирайте безумное комбо", "t36": "Друзья вступают в бой, а безумные боссы врываются на вечеринку", "t37": "Падайте, тратьте очки вечеринки в тренировочном лагере и возвращайтесь сильнее", "t38": "ДОСТУПНО В", "t39": "Трейлеры готовы, игры почти готовы. Обе выйдут по той же цене — $1.", "t40": "Скоро", "t41": "Пошаговая фэнтези-тактика, рогалик", "t42": "Ведите армию. Перехитрите врага. Сразите босса.", "t43": "Выезжайте при лунном свете во главе небольшой армии. Сражайтесь на разветвлённой карте из пяти земель, усиливайте войска и перехитрите каждого врага на поле боя.", "t44": "Ведите героя и армию из пяти отрядов в тактические бои на клетчатом поле", "t45": "Колдуйте, находите магические предметы и открывайте новых героев, элитные отряды и заклинания по мере роста звания", "t46": "Пять земель, у каждой свой босс, своя музыка и свои монстры", "t47": "Лавки, алтари улучшений и случайные события в каждом походе", "t48": "СКОРО В", "t49": "Ролевая игра — исследование подземелий от первого лица", "t50": "Четыре героя. Четыре факела. Одно очень глубокое подземелье.", "t51": "Признание в любви классическим играм-подземельям 90-х в красивом современном пиксель-арте. Пробирайтесь свайпами по тёмным коридорам, шаг за шагом.", "t52": "Соберите свой отряд из четырёх героев — раса и класс действительно важны", "t53": "Пошаговые бои: бойцы в первом ряду, маги во втором", "t54": "Рычаги, нажимные плиты, тайные стены и запертые двери", "t55": "Три мира, по три этажа в каждом, и босс, ждущий на самом дне", "t56": "Студия, рождённая на вечеринках в Хэллоуин", "t57": "PumpkinBit Studios началась так, как начинается всё лучшее: с друзей, чуть большего, чем нужно, количества тыквенных фонарей и истории, которую стоит рассказать. Наша первая игра выросла прямо из хэллоуинских вечеринок, которые мы устраивали в Хайфе.", "t58": "Мы — небольшая команда, которая делает игры по ночам и в выходные, потому что не может остановиться. На стартовом экране каждой нашей игры есть наша тыква — это наше обещание, что игра сделана с любовью.", "t59": "Сделано, чтобы играть", "t60": "Короткие сессии, настоящий вызов и то самое чувство «ещё один заход».", "t61": "Говорит на вашем языке", "t62": "Все наши игры переведены на иврит, арабский и русский — три языка, на которых говорят в Израиле, — а также доступны на английском.", "t63": "Играйте где угодно", "t64": "Интернет не нужен. Играйте в автобусе, в самолёте или когда отключили свет.", "t65": "Личное", "t66": "Наши друзья, наши питомцы и наши шутки живут внутри наших игр.", "t67": "Нравится то, что мы делаем?", "t68": "Покупая наши игры, вы помогаете нам продолжать. А если хотите сделать ещё шаг — чашка кофе в два часа ночи творит чудеса.", "t69": "Угостите нас кофе на Ko-fi", "t70": "Хайфа, Израиль", "t71": "Главное меню", "t72": "PumpkinBit Studios — главная", "t73": "PumpkinBit Studios", "t74": "Трейлер Pumpkin Night", "t75": "Смотреть трейлер", "t76": "Pumpkin Night в Google Play", "t77": "Трейлер Moonlight Riders", "t78": "Скоро в Google Play", "t79": "Трейлер Four Torches", "t80": "Уже в Google Play"}};
+  const nodes = [...document.querySelectorAll("[data-i18n]")];
+  const anodes = [...document.querySelectorAll("[data-i18n-aria]")];
+  nodes.forEach(n => n.dataset.en = n.textContent);
+  anodes.forEach(n => n.dataset.enAria = n.getAttribute("aria-label"));
+  const codes = {en:"EN", he:"עב", ar:"عر", ru:"РУ"};
+  const setLang = (lang, save) => {
+    if (!codes[lang]) lang = "en";
+    const d = I18N[lang] || {};
+    nodes.forEach(n => { n.textContent = lang === "en" ? n.dataset.en : (d[n.dataset.i18n] || n.dataset.en); });
+    anodes.forEach(n => n.setAttribute("aria-label", lang === "en" ? n.dataset.enAria : (d[n.dataset.i18nAria] || n.dataset.enAria)));
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === "he" || lang === "ar") ? "rtl" : "ltr";
+    document.getElementById("langCur").textContent = codes[lang];
+    document.querySelectorAll(".langmenu [data-lang]").forEach(b => b.setAttribute("aria-current", b.dataset.lang === lang));
+    if (save) { try { localStorage.setItem("pb-lang", lang); } catch (e) {} }
+  };
+  let start = "en";
+  try { start = localStorage.getItem("pb-lang") || ""; } catch (e) {}
+  if (!start) { const nl = (navigator.language || "en").slice(0, 2).toLowerCase(); start = codes[nl] ? nl : "en"; }
+  if (start === "iw") start = "he";
+  setLang(start, false);
+  const lb = document.getElementById("langBtn"), lm = document.getElementById("langMenu");
+  const openMenu = o => { lm.hidden = !o; lb.setAttribute("aria-expanded", o); };
+  lb.addEventListener("click", e => { e.stopPropagation(); openMenu(lm.hidden); });
+  lm.addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (!b) return; setLang(b.dataset.lang, true); openMenu(false); lb.focus(); });
+  document.addEventListener("click", e => { if (!lm.hidden && !e.target.closest(".lang")) openMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !lm.hidden) { openMenu(false); lb.focus(); } });
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   for (const w of document.querySelectorAll(".vwrap")) {
     const v = w.querySelector("video"), b = w.querySelector(".vplay");
