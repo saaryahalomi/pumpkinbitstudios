@@ -1,0 +1,41 @@
+name: PumpkinBit sales
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      smoke:
+        description: Send a sample email and check Pub/Sub access only
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: pumpkinbit-sales
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'saaryahalomi/pumpkinbitstudios' && github.ref_name == github.event.repository.default_branch && (vars.SALES_ENABLED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.smoke))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s .github/sales
+      - uses: google-github-actions/auth@v3
+        id: auth
+        with:
+          workload_identity_provider: projects/146312200674/locations/global/workloadIdentityPools/pumpkinbit-sales-v1/providers/github
+          service_account: play-sales-alerts@pumpkinbit-studios.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/androidpublisher
+      - run: python3 .github/sales/notify.py
+        env:
+          ACCESS: ${{ steps.auth.outputs.access_token }}
+          SUB: projects/pumpkinbit-studios/subscriptions/play-sales-sub
+          GAMES: '{"com.moonlightriders.game":"Moonlight Riders","pumpkinnight.saar.com":"Pumpkin Night"}'
+          MAIL_TO: ${{ secrets.SALES_TO }}
+          MAIL_KEY: ${{ secrets.RESEND_API_KEY }}
+          SMOKE: ${{ inputs.smoke }}
