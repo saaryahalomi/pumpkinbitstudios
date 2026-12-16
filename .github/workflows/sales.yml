@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
-    if: github.repository == 'saaryahalomi/pumpkinbitstudios' && github.ref_name == github.event.repository.default_branch && vars.SALES_ENABLED == 'true'
+    if: github.repository == 'saaryahalomi/pumpkinbitstudios' && github.ref_name == github.event.repository.default_branch && (vars.SALES_ENABLED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.smoke))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -27,15 +27,15 @@ jobs:
       - uses: google-github-actions/auth@v3
         id: auth
         with:
-          workload_identity_provider: ${{ vars.GCP_PROVIDER }}
-          service_account: ${{ vars.GCP_ACCOUNT }}
+          workload_identity_provider: projects/146312200674/locations/global/workloadIdentityPools/pumpkinbit-sales-v1/providers/github
+          service_account: play-sales-alerts@pumpkinbit-studios.iam.gserviceaccount.com
           token_format: access_token
           access_token_scopes: https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/androidpublisher
       - run: python3 .github/sales/notify.py
         env:
           ACCESS: ${{ steps.auth.outputs.access_token }}
-          SUB: ${{ vars.PLAY_SUB }}
-          GAMES: ${{ vars.PLAY_GAMES }}
+          SUB: projects/pumpkinbit-studios/subscriptions/play-sales-sub
+          GAMES: '{"com.moonlightriders.game":"Moonlight Riders","pumpkinnight.saar.com":"Pumpkin Night"}'
           MAIL_TO: ${{ secrets.SALES_TO }}
           MAIL_KEY: ${{ secrets.RESEND_API_KEY }}
           SMOKE: ${{ inputs.smoke }}
