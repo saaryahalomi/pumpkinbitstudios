@@ -10,6 +10,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
 env = os.environ
+WAIT = "Waiting for payment"
 
 
 def api(url, body=None, key=None):
@@ -45,6 +46,9 @@ def process(event, games):
     state = purchase["purchaseStateContext"]["purchaseState"]
     if state == "CANCELLED":
         return "Ignored cancellation"
+    if state == "PENDING":
+        # Slow payment (e.g. cash). Leave it in the queue and check again later.
+        return WAIT
     if state != "PURCHASED":
         raise ValueError("Unconfirmed purchase")
     products = [item["productId"] for item in purchase["productLineItem"]]
@@ -80,8 +84,10 @@ def main():
     failed = False
     for msg in batch.get("receivedMessages", []):
         try:
-            print(process(json.loads(base64.b64decode(msg["message"]["data"])), games))
-            api(url + ":acknowledge", {"ackIds": [msg["ackId"]]})
+            result = process(json.loads(base64.b64decode(msg["message"]["data"])), games)
+            print(result)
+            if result != WAIT:
+                api(url + ":acknowledge", {"ackIds": [msg["ackId"]]})
         except Exception as exc:
             report(exc)
             failed = True

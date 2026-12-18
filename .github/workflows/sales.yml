@@ -35,7 +35,7 @@ jobs:
         env:
           ACCESS: ${{ steps.auth.outputs.access_token }}
           SUB: projects/pumpkinbit-studios/subscriptions/play-sales-sub
-          GAMES: '{"com.moonlightriders.game":"Moonlight Riders","pumpkinnight.saar.com":"Pumpkin Night"}'
+          GAMES: '{"com.moonlightriders.game":"Moonlight Riders","pumpkinnight.saar.com":"Pumpkin Night","com.pumpkinstudios.fourtorches":"Four Torches"}'
           MAIL_TO: ${{ secrets.SALES_TO }}
           MAIL_KEY: ${{ secrets.RESEND_API_KEY }}
           SMOKE: ${{ inputs.smoke }}

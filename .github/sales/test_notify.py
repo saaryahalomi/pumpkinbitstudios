@@ -24,6 +24,16 @@ class Tests(unittest.TestCase):
             n.process({"testNotification": {}}, games)
             send.assert_not_called()
 
+    def test_pending(self):
+        pending = {"purchaseStateContext": {"purchaseState": "PENDING"}}
+        msg = {"message": {"data": base64.b64encode(json.dumps(event).encode())}, "ackId": "a"}
+        with patch.dict(n.env, GAMES=json.dumps(games), SUB="projects/p/subscriptions/s",
+                        MAIL_KEY="k", MAIL_TO="t", ACCESS="a", SMOKE="false"):
+            with patch.object(n, "api", side_effect=[{"receivedMessages": [msg]}, pending]) as api, patch.object(n, "send") as send:
+                self.assertEqual(n.main(), 0)
+                self.assertEqual(api.call_count, 2)
+                send.assert_not_called()
+
     def test_delivery(self):
         msg = {"message": {"data": base64.b64encode(json.dumps(event).encode())}, "ackId": "a"}
         with patch.dict(n.env, GAMES=json.dumps(games), SUB="projects/p/subscriptions/s",
