@@ -44,3 +44,12 @@ class Tests(unittest.TestCase):
                     self.assertEqual(api.call_count, 2 if error else 3)
                     if not error:
                         self.assertTrue(api.call_args.args[0].endswith(":acknowledge"))
+
+    def test_empty_queue(self):
+        with patch.dict(n.env, GAMES=json.dumps(games), SUB="projects/p/subscriptions/s",
+                        MAIL_KEY="k", MAIL_TO="t", ACCESS="a", SMOKE="false"):
+            with patch.object(n, "api", side_effect=TimeoutError()) as api:
+                self.assertEqual(n.main(), 0)
+                self.assertGreater(api.call_args.kwargs["timeout"], 20)
+            with patch.object(n, "api", side_effect=n.HTTPError("", 403, "", None, None)):
+                self.assertRaises(n.HTTPError, n.main)

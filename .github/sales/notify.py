@@ -13,13 +13,13 @@ env = os.environ
 WAIT = "Waiting for payment"
 
 
-def api(url, body=None, key=None):
+def api(url, body=None, key=None, timeout=20):
     headers = {"Authorization": "Bearer " + env["MAIL_KEY" if key else "ACCESS"],
                "Content-Type": "application/json", "User-Agent": "PumpkinBit/1"}
     if key:
         headers["Idempotency-Key"] = key
     data = json.dumps(body).encode() if body is not None else None
-    with urlopen(Request(url, data, headers), timeout=20) as response:
+    with urlopen(Request(url, data, headers), timeout=timeout) as response:
         return json.load(response)
 
 
@@ -80,7 +80,13 @@ def main():
             raise PermissionError()
         send("sample-" + str(time.time_ns()), "PumpkinBit | TEST", "Mail test only. No sale.")
         return
-    batch = api(url + ":pull", {"maxMessages": 10})
+    try:
+        # With an empty queue Google holds this request open for about 20 seconds.
+        batch = api(url + ":pull", {"maxMessages": 10}, timeout=90)
+    except TimeoutError:
+        # Nothing was acknowledged, so any sale stays queued for the next run.
+        print("No new messages")
+        return 0
     failed = False
     for msg in batch.get("receivedMessages", []):
         try:
