@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nitro Kingdom – fantasy combat racing for Android</title>
+<meta name="description" content="Arcade racing mayhem with knights, dragons and runaway princesses: the first 3D game by PumpkinBit Studios. Coming soon to Google Play.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PumpkinBit Studios">
+<meta property="og:url" content="https://pumpkinbitstudios.com/nitro-kingdom.html">
+<meta property="og:title" content="Nitro Kingdom – fantasy combat racing for Android">
+<meta property="og:description" content="Arcade racing mayhem with knights, dragons and runaway princesses: the first 3D game by PumpkinBit Studios. Coming soon to Google Play.">
+<meta property="og:image" content="https://pumpkinbitstudios.com/og-nitro-kingdom.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-v3.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&amp;family=Nunito+Sans:wght@400;600;800&amp;family=Rubik:wght@400;600;800&amp;family=Frank+Ruhl+Libre:wght@700;900&amp;family=Cairo:wght@400;600;800&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, mischievous indie studio; a night-time poster, not a corporate page
+   IDEA: the front porch of a house on Halloween night — the studio's lamp is on, games are the lit windows
+   PICTURE: a big moonlit scene: hill, a haunted house with glowing windows, jack-o'-lanterns, a black cat, bats
+   COLOUR and TYPE: brand colours — deep plum night, pumpkin orange, gold; Fraunces (lowercase serif like the logo) + Nunito Sans
+   LAYOUT: nav, poster hero with the scene, games shelf (one featured game + "more coming"), about, support, footer */
+:root{color-scheme:dark;--bg:#140b22;--bg2:#1d1030;--bg3:#271640;--ink:#f6ecdf;--mute:#c9b8d8;--orange:#ff8a1f;--orange2:#ffb347;--gold:#f2c14e;--purple:#6b3fa0;--line:rgba(242,193,78,.22)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--orange2)}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(20,11,34,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold);font:600 22px/1 Fraunces,Georgia,serif}
+.brand img{height:44px;width:auto}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.links a:hover,.links a:focus-visible{background:var(--bg3);color:var(--gold)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(180deg,#140b22 0%,#2a1446 62%,#3a1c4f 100%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(36px,5vw,72px) max(5vw,16px) 0}
+.kicker{color:var(--gold);font-weight:800;font-size:15px;margin:0 0 14px}
+.hero h1{font-size:clamp(40px,6vw,72px);color:var(--ink)}
+.hero h1 span{display:block;font-weight:600;font-size:.5em;color:var(--mute);margin-top:12px}
+.hero h1 span.h1t{display:inline;font-size:1em;font-weight:inherit;color:inherit;margin:0}
+.hero p.lead{font-size:18px;color:var(--mute);max-width:52ch;margin:20px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--orange);color:#1b0d05;box-shadow:0 8px 28px rgba(255,138,31,.35)}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.scene{position:relative;aspect-ratio:6/5;width:100%;align-self:end}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.ground{height:28px;background:#0d0617;margin-top:-2px}
+
+/* logo splash */
+.splash{background:var(--bg);text-align:center;padding:clamp(28px,4vw,56px) 16px 0}
+.splash img{width:min(420px,80vw);height:auto;display:block;margin:0 auto;mix-blend-mode:screen}
+.splash p{margin:6px 0 0;color:#cfa86a;font:600 20px Fraunces,Georgia,serif;letter-spacing:.02em}
+
+/* promise */
+.promise{background:var(--bg3);border-block:1px solid var(--line)}
+.promise h2{font-size:clamp(32px,4.4vw,52px);text-align:center}
+.promise .sub{text-align:center;color:var(--mute);font-size:18px;max-width:60ch;margin:14px auto 34px}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.pillar{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px 22px;text-align:center}
+.pillar .big{display:block;font:800 clamp(30px,3.4vw,40px)/1.05 Fraunces,Georgia,serif;color:var(--orange2);margin-bottom:8px;white-space:nowrap}
+.pillar b{display:block;font-size:18px;margin-bottom:4px}
+.pillar span{color:var(--mute);font-size:15px}
+.pillar.price{border-color:var(--gold);box-shadow:0 0 30px rgba(242,193,78,.15)}
+.pillar.price .big{color:var(--gold)}
+
+/* language switcher + per-language type */
+.lang{position:relative}
+.langbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg3);color:var(--ink);font:600 15px "Nunito Sans",system-ui,sans-serif;cursor:pointer}
+.langbtn:hover,.langbtn:focus-visible{border-color:var(--gold);color:var(--gold);outline:none}
+.langbtn svg{width:18px;height:18px}
+.langmenu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;list-style:none;margin:0;padding:6px;min-width:170px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.5);z-index:20}
+.langmenu[hidden]{display:none}
+.langmenu button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 16px "Nunito Sans",Rubik,Cairo,system-ui,sans-serif;cursor:pointer;text-align:start}
+.langmenu button:hover,.langmenu button:focus-visible{background:var(--bg3);color:var(--gold);outline:none}
+.langmenu button[aria-current="true"]{color:var(--orange2)}
+.langmenu small{opacity:.6;font-size:13px}
+html[lang=he] body,html[lang=he] .langbtn{font-family:Rubik,system-ui,sans-serif}
+html[lang=he] h1,html[lang=he] h2,html[lang=he] h3,html[lang=he] .slogan,html[lang=he] .value b,html[lang=he] .pillar .big{font-family:"Frank Ruhl Libre",Rubik,serif}
+html[lang=ar] body,html[lang=ar] .langbtn{font-family:Cairo,system-ui,sans-serif}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] .slogan,html[lang=ar] .value b,html[lang=ar] .pillar .big{font-family:Cairo,system-ui,sans-serif;font-weight:800}
+html[lang=ar] h1,html[lang=ar] h2{line-height:1.3}
+html[lang=ru] h1,html[lang=ru] h2,html[lang=ru] h3,html[lang=ru] .slogan,html[lang=ru] .value b{font-family:"Playfair Display",Georgia,serif}
+html[dir=rtl] .hero h1 span{letter-spacing:0}
+html[dir=rtl] .vhint{direction:rtl}
+
+@media(max-width:600px){
+  nav .wrap{padding-block:6px}
+  nav .lang{order:2;margin-inline-start:auto}
+  nav .links{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:space-between;gap:0}
+  nav .links a{padding:8px 10px;font-size:15px;white-space:nowrap;flex:none}
+}
+
+/* games */
+.games{background:var(--bg2)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.head h2{font-size:clamp(32px,4vw,48px)}
+.head p{color:var(--mute);margin:10px 0 0;max-width:68ch;font-size:17px}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--bg3);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.art{display:grid;place-items:center;padding:clamp(20px,3vw,36px);background:radial-gradient(circle at 50% 40%,#4a2470,#1a0e2e 75%)}
+.art video{width:min(100%,340px);aspect-ratio:9/16;border-radius:26px;border:4px solid var(--orange);box-shadow:0 0 40px rgba(255,138,31,.35);background:#000;display:block}
+.info{padding:clamp(24px,3.5vw,44px);display:flex;flex-direction:column;gap:14px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:13px;font-weight:800;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.info h3{font-size:clamp(34px,4vw,48px);color:var(--orange2)}
+.genre{color:var(--gold);font-weight:800;margin:0}
+.info p{margin:0;color:var(--mute)}
+.slogan{font:600 20px/1.3 Fraunces,Georgia,serif;color:var(--ink)!important}
+.facts{list-style:none;padding:0;margin:4px 0 6px;display:grid;gap:10px}
+.facts li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.facts svg{width:24px;height:24px;margin-top:2px}
+.play{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;border:1px solid #555;border-radius:12px;padding:10px 20px;text-decoration:none;min-height:56px;align-self:start;transition:transform .15s}
+.play:hover{transform:translateY(-2px);border-color:var(--gold)}
+.play small{display:block;font-size:11px;opacity:.8;line-height:1}
+.play b{display:block;font-size:20px;line-height:1.1}
+.sec-head{display:flex;align-items:center;gap:12px;font-size:clamp(24px,3vw,34px);margin:0 0 18px}
+.soon-head{margin-top:64px;padding-top:40px;border-top:1px solid var(--line)}
+.sec-sub{color:var(--mute);margin:-8px 0 8px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--gold);flex:none}
+.dot.live{background:#3ddc84;box-shadow:0 0 0 5px rgba(61,220,132,.2)}
+.feature.next{margin-top:20px}
+.tag.hot{background:var(--orange);color:#1b0d05;border-color:var(--orange)}
+.soonbtn{opacity:.7;cursor:default}
+.soonbtn:hover{transform:none;border-color:#555}
+.vwrap{position:relative;width:min(100%,340px)}
+.vwrap video{width:100%}
+.vplay{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer;border-radius:26px;display:grid;place-items:center;padding:0}
+.vplay span{width:76px;height:76px;border-radius:50%;background:rgba(20,11,34,.72);border:3px solid var(--orange);box-shadow:0 0 30px rgba(255,138,31,.5);display:grid;place-items:center;transition:transform .15s}
+.vplay span::after{content:"";margin-left:6px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent var(--orange2)}
+.vplay:hover span,.vplay:focus-visible span{transform:scale(1.1)}
+.vplay:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.vfade{position:absolute;inset:4px;border-radius:22px;background:#000;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.vfade.on{opacity:1}
+.vhint{margin:12px 0 0;text-align:center;font-size:13px;color:var(--mute)}
+.art{grid-auto-flow:row;align-content:center;justify-items:center}
+.soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.slot{border:2px dashed var(--line);border-radius:20px;padding:24px;display:flex;gap:16px;align-items:center;color:var(--mute)}
+.slot svg{flex:none;width:52px;height:52px}
+.slot b{display:block;color:var(--ink);font-family:Fraunces,Georgia,serif;font-size:19px}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.about h2{font-size:clamp(32px,4vw,48px);margin-bottom:18px}
+.about p{color:var(--mute);margin:0 0 14px;max-width:60ch}
+.values{display:grid;gap:14px}
+.value{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.value b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px;color:var(--gold);margin-bottom:4px}
+.value span{color:var(--mute)}
+
+/* support */
+.support{background:var(--orange);color:#1b0d05}
+.support .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.support h2{font-size:clamp(30px,4vw,44px)}
+.support p{margin:8px 0 0;max-width:56ch;font-weight:600}
+.support .btn{background:#1b0d05;color:var(--orange2)}
+
+footer{background:#0d0617;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px max(5vw,16px)}
+footer a{color:var(--mute)}
+
+.leaf{position:absolute;top:-30px;width:18px;height:18px;pointer-events:none;animation:fall linear infinite;opacity:.85}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.leaf{display:none}.btn,.play{transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:860px){
+  .hero .wrap,.feature,.about .wrap{grid-template-columns:minmax(0,1fr)}
+  .art{min-height:280px}
+}
+@media(max-width:600px){
+  .brand span{display:none}
+  .links a{padding:10px}
+  .hero .wrap{padding-top:28px}
+  .head{margin-bottom:22px}
+}
+
+
+/* game page */
+.gbanner{position:relative;background:#000}
+.gbanner img{display:block;width:100%;max-width:1600px;margin:0 auto;height:auto}
+.gbanner::after{content:"";position:absolute;inset:auto 0 0 0;height:10%;background:linear-gradient(transparent,var(--bg))}
+.gintro{padding-top:8px}
+.gintro .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.gintro h1{font-size:clamp(40px,6vw,68px);color:var(--orange2)}
+.gintro .lead{font-size:18px;color:var(--mute);margin:14px 0 18px;max-width:60ch}
+.buybox{background:var(--bg3);border:1px solid var(--gold);border-radius:22px;padding:24px;display:grid;gap:14px;justify-items:start;box-shadow:0 0 34px rgba(242,193,78,.12)}
+.buybox .price{font:800 44px/1 Fraunces,Georgia,serif;color:var(--gold)}
+.buybox p{margin:0;color:var(--mute)}
+.wide{position:relative;max-width:1000px;margin:0 auto}
+.wide.vwrap{width:100%}
+.wide video{display:block;width:100%;aspect-ratio:16/9;border-radius:20px;border:3px solid var(--orange);box-shadow:0 0 40px rgba(255,138,31,.3);background:#000}
+.wide .vplay{border-radius:20px}
+.wide .vfade{inset:3px;border-radius:18px}
+.center{text-align:center}
+.sech{font-size:clamp(30px,4vw,46px);margin-bottom:22px}
+.story{max-width:760px;margin:0 auto}
+.story p{font-size:18px;color:var(--mute);margin:0 0 16px}
+.story p:first-of-type::first-letter{font:800 3.2em/0.9 Fraunces,Georgia,serif;float:inline-start;margin-inline-end:10px;margin-top:4px;color:var(--orange2)}
+html[lang=he] .story p:first-of-type::first-letter,html[lang=ar] .story p:first-of-type::first-letter{font:inherit;float:none;margin:0;color:inherit}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.fcard,.ccard{background:var(--bg3);border:1px solid var(--line);border-radius:20px;padding:22px}
+.fcard svg{width:34px;height:34px;margin-bottom:10px}
+.fcard h3,.ccard h3{font-size:22px;margin-bottom:8px;color:var(--ink)}
+.fcard p,.ccard p{margin:0;color:var(--mute)}
+.ccard h3{color:var(--orange2)}
+.alt{background:var(--bg2)}
+.diff{max-width:760px;margin:0 auto;text-align:center}
+.diff p{font-size:18px;color:var(--mute);margin:0}
+.levels{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.shots{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.shots figure{margin:0}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:16px}
+.zoom img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);transition:transform .15s}
+.zoom:hover img{transform:translateY(-3px);border-color:var(--gold)}
+.zoom:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.box{position:fixed;inset:0;z-index:50;background:rgba(8,4,14,.94);display:grid;place-items:center;padding:16px}
+.box[hidden]{display:none}
+.box img{max-width:100%;max-height:90vh;border-radius:14px}
+.box .x{position:absolute;top:14px;inset-inline-end:14px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg3);color:var(--gold);font-size:22px;cursor:pointer}
+.deal{text-align:center}
+.deal .wrap{display:grid;justify-items:center;gap:14px}
+.deal p{max-width:62ch;color:var(--mute);font-size:18px;margin:0}
+.back{color:var(--ink)}
+.arr{display:inline-block}
+html[dir=rtl] .arr{transform:scaleX(-1)}
+@media(max-width:860px){.gintro .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.shots{grid-template-columns:minmax(0,1fr)}.gbanner img{max-height:none}}
+
+.pitch{font:800 clamp(24px,3vw,32px)/1.2 Fraunces,Georgia,serif;color:var(--ink);margin:0 0 10px}
+.pull{font:800 clamp(22px,3vw,30px)/1.25 Fraunces,Georgia,serif;color:var(--orange2);border-inline-start:4px solid var(--orange);padding-inline-start:16px;margin:26px 0 0}
+html[lang=he] .pitch,html[lang=he] .pull{font-family:"Frank Ruhl Libre",Rubik,serif}
+html[lang=ar] .pitch,html[lang=ar] .pull{font-family:Cairo,sans-serif;line-height:1.4}
+html[lang=ru] .pitch,html[lang=ru] .pull{font-family:"Playfair Display",Georgia,serif}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,4vw,48px);align-items:start}
+.ns{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:24px}
+.ns h3{font-size:24px;color:var(--orange2);margin-bottom:10px}
+.ns p{margin:0;color:var(--mute)}
+.sub2{color:var(--mute);font-size:18px;margin:-10px 0 24px}
+.mlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-bottom:12px}
+.mon{background:var(--bg3);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.mon b{display:block;font-size:18px;color:var(--ink);margin-bottom:4px}
+.mon span{color:var(--mute);font-size:15px}
+.more{color:var(--mute);font-style:italic;margin:6px 0 34px}
+.boss{background:var(--bg3);border:1px solid var(--orange);border-radius:20px;padding:22px}
+.boss h4{margin:0 0 6px;font:800 22px/1.15 Fraunces,Georgia,serif;color:var(--orange2)}
+html[lang=he] .boss h4{font-family:"Frank Ruhl Libre",Rubik,serif}
+html[lang=ar] .boss h4{font-family:Cairo,sans-serif}
+html[lang=ru] .boss h4{font-family:"Playfair Display",Georgia,serif}
+.boss p{margin:0;color:var(--mute)}
+.boss q{display:block;margin-top:10px;color:var(--gold);font-style:italic;quotes:none}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.bonus{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.bonus div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
+.bonus b{display:block;color:var(--gold);font-size:17px;margin-bottom:4px}
+.bonus span{color:var(--mute);font-size:15px}
+.tc p{font-size:18px;color:var(--mute);margin:0 0 12px;max-width:70ch}
+.why{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.why li{background:var(--bg3);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--ink)}
+.facts2{width:100%;border-collapse:collapse;max-width:760px}
+.facts2 th,.facts2 td{padding:12px 4px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.facts2 th{color:var(--mute);font-weight:600;width:42%}
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;list-style:none;font-weight:800;font-size:18px;padding:14px 0;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--orange2);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0 0 16px;color:var(--mute)}
+.ctrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+
+.gpcta{grid-column:1/-1;display:flex;justify-content:center;margin-top:clamp(20px,4vw,40px)}
+.gpbig{display:inline-flex;align-items:center;gap:18px;padding:18px 38px 18px 30px;border-radius:18px;background:#000;color:#fff;text-decoration:none;
+  border:2px solid #5f5f6a;box-shadow:0 12px 30px rgba(0,0,0,.5);transition:transform .15s,box-shadow .15s,border-color .15s}
+a.gpbig:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 16px 36px rgba(0,0,0,.6),0 0 24px rgba(242,193,78,.25)}
+.gpbig svg{width:46px;height:50px;flex:none}
+.gpbig span{display:flex;flex-direction:column;line-height:1.05;text-align:start}
+.gpbig small{font-size:15px;letter-spacing:2px;font-weight:700;opacity:.9}
+.gpbig b{font-size:clamp(30px,5vw,40px);font-weight:700;font-family:'Nunito Sans',system-ui,sans-serif;letter-spacing:-.5px}
+.gpbig.soon{opacity:.6;cursor:default;filter:grayscale(.35)}
+.sale .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center}
+.ed{position:relative;width:min(460px,86vw);margin:0 auto;padding-bottom:30%;direction:ltr}
+.sale{overflow-x:clip}
+.ed img{height:auto;display:block;filter:drop-shadow(0 16px 24px rgba(0,0,0,.5))}
+.ed-box{width:70%}
+.ed-cart{position:absolute;right:-4%;bottom:0;width:66%}
+.ptag{position:absolute;left:-2%;top:6%;width:clamp(78px,20%,100px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#ffe27a,#ff9a1f 70%);color:#2b1000;transform:rotate(-14deg);
+  box-shadow:0 8px 16px rgba(0,0,0,.5),inset 0 0 0 4px rgba(255,255,255,.35),inset 0 0 0 7px rgba(170,70,0,.35);
+  font:900 clamp(28px,6vw,40px)/1 'Fraunces',serif;letter-spacing:-1px;z-index:2}
+.sale h2{margin:6px 0 14px}
+.sale p.sp{color:var(--mute);font-size:18px;line-height:1.65;max-width:62ch;margin:0 0 20px}
+.spills{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.spills li{padding:8px 14px;border-radius:999px;background:rgba(255,154,31,.12);border:1px solid rgba(255,154,31,.45);color:#ffd9a8;font-weight:700;font-size:14px}
+@media(max-width:860px){.sale .wrap{grid-template-columns:minmax(0,1fr)}}
+
+.buybox p.bbx{color:var(--gold);font-weight:800;border-top:1px solid rgba(242,193,78,.3);padding-top:12px;width:100%}
+.shero .buybox{margin-top:6px;max-width:460px}
+.gb2{display:block;width:100%;max-width:1600px;margin:0 auto;height:auto}
+.tnfig{margin:0}.tnfig img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.shotrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
+html:not([lang=he]) .shotrow .s-he{display:none}
+.shotrow img{flex:none;width:min(220px,46vw);height:auto;border-radius:14px;scroll-snap-align:start;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+
+.shero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center}
+.shero h1{font-size:clamp(40px,6vw,68px)}
+.shero .lead{font-size:18px;color:var(--mute);margin:14px 0 18px;max-width:60ch}
+.edcap{text-align:center;color:var(--mute);font-size:14px;margin:14px 0 0}
+.facts{list-style:none;padding:0;margin:4px 0 22px;display:grid;gap:10px}
+.facts li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.facts svg{width:22px;height:22px;margin-top:2px}
+.soonbtn{opacity:.85;cursor:default;letter-spacing:2px;padding-inline:26px}
+.ph{display:grid;justify-items:center}
+.ph .vwrap{position:relative;width:min(100%,340px)}
+.ph video{width:100%;aspect-ratio:9/16;border-radius:26px;border:4px solid var(--orange);box-shadow:0 0 40px rgba(255,138,31,.35);background:#000;display:block}
+.ph .vfade{inset:4px;border-radius:22px}
+@media(max-width:860px){.shero .wrap{grid-template-columns:minmax(0,1fr)}.shero .wrap>div:first-child{order:2}}
+.ph .sech{margin-top:0}
+
+/* polish */
+h1,h2,h3,.price,.pillar .big,.pull{font-variant-numeric:lining-nums}
+html[lang=he] .buybox .price{font-family:"Frank Ruhl Libre",Rubik,serif}
+html[lang=ar] .buybox .price{font-family:Cairo,system-ui,sans-serif}
+html[lang=ru] .buybox .price{font-family:"Playfair Display",Georgia,serif;font-size:clamp(30px,10vw,44px)}
+.shero h1,.gintro h1{margin-bottom:12px}
+.gintro .genre{margin-bottom:12px}
+footer .wrap{align-items:center}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+@media(max-width:600px){nav .links a{padding:8px 5px}}
+@media(max-width:360px){nav .links a{font-size:14px;padding:8px 3px}}
+
+/* Nitro Kingdom */
+.shero h1{color:#ffb52e;text-shadow:0 3px 0 #7a1420}
+.shero .wrap{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.shero .buybox{justify-self:end;margin:0}
+.shotrow.dd img{width:min(620px,84vw)}
+.vwrap.wide video{object-fit:cover}
+.first3d{background:radial-gradient(circle at 75% 50%,#5a1f4a 0,#2a1446 45%,var(--bg) 80%)}
+.first3d .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.first3d p:not(.kicker):not(.pull){color:var(--mute);font-size:18px;margin:0 0 16px;max-width:62ch}
+.first3d img{width:100%;height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.55))}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.rcard{background:linear-gradient(180deg,#3a1c4f,var(--bg3));border:1px solid var(--line);border-radius:20px;padding:10px 18px 20px;text-align:center}
+.rcard img{width:100%;height:auto;display:block}
+.rcard h3{color:var(--orange2);font-size:23px;margin:4px 0 6px}
+.rcard p{margin:0;color:var(--mute);font-size:15.5px}
+@media(max-width:860px){.shero .wrap,.first3d .wrap{grid-template-columns:minmax(0,1fr)}.shero .wrap>div:first-child{order:0}.shero .buybox{justify-self:stretch;max-width:none}.first3d img{order:-1;max-width:460px;margin:0 auto}}
+</style>
+</head>
+<body>
+<nav data-i18n-aria="a_main" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="index.html" data-i18n-aria="a_home" aria-label="PumpkinBit Studios home">
+      <img src="logo-icon-v3.png" alt="" width="41" height="44">
+      <span>pumpkinbit studios</span>
+    </a>
+    <div class="links">
+      <a class="back" href="index.html#games"><span class="arr" aria-hidden="true">←</span> <span data-i18n="n0">All games</span></a>
+      <a href="#price" data-i18n="n2">Price</a>
+    </div>
+    <div class="lang">
+      <button type="button" class="langbtn" id="langBtn" aria-haspopup="true" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="langCur">EN</span></button>
+      <ul class="langmenu" id="langMenu" hidden>
+        <li><button type="button" data-lang="en">English <small>EN</small></button></li>
+        <li><button type="button" data-lang="he">עברית <small>HE</small></button></li>
+        <li><button type="button" data-lang="ar">العربية <small>AR</small></button></li>
+        <li><button type="button" data-lang="ru">Русский <small>RU</small></button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="gbanner"><img class="gb2" src="dd-key.jpg" data-i18n-alt="alt_key" alt="Nitro Kingdom: racers seen from above, jumping over the castle track" width="1600" height="900"></div>
+<header class="band shero">
+  <div class="wrap">
+    <div class="dd-l">
+      <h1>Nitro Kingdom</h1>
+      <p class="genre" data-i18n="genre">Fantasy Combat Racing</p>
+      <p class="slogan" data-i18n="slogan">Drift, shoot, ram, win. In any order.</p>
+      <p class="lead" data-i18n="desc">A knight on an iron war horse, a goblin on a rocket and an enchantress in a speeding cauldron line up at the start. Six racers, one finish line, and nobody here plays nice.</p>
+      <ul class="facts">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span data-i18n="f1">Machine guns, ramming, drifts and jumps, on tracks that fight back</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span data-i18n="f2">Seven racers, each with a crazy vehicle and a special move of their own</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span data-i18n="f3">Nine themed tracks in three tiers, then a boss who cheats and brags about it</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linejoin="round"/></svg><span data-i18n="f4">A crowd that throws confetti if it likes you, and tomatoes if it does not</span></li>
+      </ul>
+    </div>
+    <div class="buybox">
+        <span class="price" data-i18n="bb_price">FREE</span>
+        <p data-i18n="bb">Free to download. Just $1 unlocks the full game, once.</p>
+        <p class="bbx" data-i18n="bb2">Never any ads. Never any extra purchases to get ahead. The races play offline.</p>
+        <span class="play soonbtn" data-i18n-aria="a_soon" aria-label="Coming soon to Google Play"><span><b data-i18n="soon">COMING SOON</b></span></span>
+    </div>
+  </div>
+</header>
+<section class="band alt" id="trailer">
+  <div class="wrap">
+    <h2 class="sech center" data-i18n="tr_h">Watch the trailer</h2>
+    <div class="wide vwrap">
+      <video src="dd-trailer.mp4" poster="dd-1.jpg" data-frames="dd-1.jpg,dd-2.jpg,dd-3.jpg,dd-4.jpg,dd-5.jpg,dd-6.jpg,dd-7.jpg,dd-8.jpg" playsinline preload="none" data-i18n-aria="a_tr" aria-label="Nitro Kingdom trailer"></video>
+      <div class="vfade" aria-hidden="true"></div>
+      <button type="button" class="vplay" data-i18n-aria="a_play" aria-label="Play trailer"><span></span></button>
+    </div>
+    <p class="vhint" data-i18n="tr_hint">Tap to play the trailer</p>
+  </div>
+</section>
+<section class="band first3d">
+  <div class="wrap">
+    <div>
+      <p class="kicker" data-i18n="first_k">A studio first</p>
+      <h2 class="sech" data-i18n="first_h">Our first game in 3D. Yes, really!</h2>
+      <p data-i18n="first_1">Until today every PumpkinBit game was drawn in pixels. This time we took a deep breath, lit the pumpkin, and built a whole world in three dimensions: castles you race around, ramps you fly off, and bridges that cross over the road you were on a moment ago.</p>
+      <p data-i18n="first_2">What did not change is the fun. We grew up on the combat racing games of the '90s: a friend on the sofa next to you, one more race before bed, and a rocket in the back just before the finish line. That is exactly the feeling we are after. Easy to pick up, hard to put down, and always a good reason to laugh.</p>
+      <p class="pull" data-i18n="pull">New dimension. Same old mischief.</p>
+    </div>
+    <img src="dd-3d.webp" alt="" width="1000" height="875" loading="lazy">
+  </div>
+</section>
+<section class="band alt" id="racers">
+  <div class="wrap">
+    <h2 class="sech" data-i18n="cast_h">Meet the racers</h2>
+    <p class="sub2" data-i18n="cast_s">Pick your favourite. The others will take it personally.</p>
+    <div class="rgrid">
+      <article class="rcard"><img src="dd-car-knight.webp" data-i18n-alt="alt_car" alt="Racer from Nitro Kingdom" width="640" height="560" loading="lazy"><h3 data-i18n="c_knight">The Knight</h3><p data-i18n="c_knight_p">An iron war horse on wheels, and a lance. He charges first and thinks later.</p></article>
+      <article class="rcard"><img src="dd-car-wizard.webp" data-i18n-alt="alt_car" alt="Racer from Nitro Kingdom" width="640" height="560" loading="lazy"><h3 data-i18n="c_wizard">The Enchantress</h3><p data-i18n="c_wizard_p">A cauldron with an engine and a black cat on the hood. Turns rivals into chickens.</p></article>
+      <article class="rcard"><img src="dd-car-goblin.webp" data-i18n-alt="alt_car" alt="Racer from Nitro Kingdom" width="640" height="560" loading="lazy"><h3 data-i18n="c_goblin">The Goblin</h3><p data-i18n="c_goblin_p">He rides a rocket with teeth. If it is shiny and it is yours, it is his now.</p></article>
+      <article class="rcard"><img src="dd-car-elf.webp" data-i18n-alt="alt_car" alt="Racer from Nitro Kingdom" width="640" height="560" loading="lazy"><h3 data-i18n="c_elf">The Elf</h3><p data-i18n="c_elf_p">A royal swan with machine guns under its wings. She never misses.</p></article>
+      <article class="rcard"><img src="dd-car-thief.webp" data-i18n-alt="alt_car" alt="Racer from Nitro Kingdom" width="640" height="560" loading="lazy"><h3 data-i18n="c_thief">The Thief</h3><p data-i18n="c_thief_p">The treasure chest is stolen, and so is the lead: he ropes himself to whoever is ahead.</p></article>
+      <article class="rcard"><img src="dd-car-priest.webp" data-i18n-alt="alt_car" alt="Racer from Nitro Kingdom" width="640" height="560" loading="lazy"><h3 data-i18n="c_priest">The Priest</h3><p data-i18n="c_priest_p">A little temple with a big bell and an even bigger smile. Heaven has his back.</p></article>
+      <article class="rcard"><img src="dd-car-dwarf.webp" data-i18n-alt="alt_car" alt="Racer from Nitro Kingdom" width="640" height="560" loading="lazy"><h3 data-i18n="c_dwarf">The Dwarf</h3><p data-i18n="c_dwarf_p">A drill, a beard and a knitted hat. Leaves explosive presents on the road.</p></article>
+    </div>
+    <figure class="tnfig" style="margin-top:36px"><img src="dd-art-2.jpg" data-i18n-alt="alt_art" alt="Nitro Kingdom from above: racers jump over a gap in the dwarf mines" width="1600" height="900" loading="lazy"></figure>
+  </div>
+</section>
+<section class="band" id="tracks">
+  <div class="wrap">
+    <h2 class="sech" data-i18n="tracks_h">Nine tracks that want to eat you</h2>
+    <p class="sub2" style="max-width:75ch" data-i18n="tracks_s">Swinging axes in the knights' castle, a giant's hand landing on his own kitchen table, a kraken in the pirate cove, lightning above the storm castle and lava in the dwarf mines. Every track has its own dangers, its own crowd and its own rock song.</p>
+    <div class="shotrow dd" tabindex="0" data-i18n-aria="shots_h" aria-label="Inside the game"><img src="dd-shot-1.jpg" data-i18n-alt="alt_shot" alt="Screenshot from Nitro Kingdom" width="1280" height="720" loading="lazy"><img src="dd-shot-2.jpg" data-i18n-alt="alt_shot" alt="Screenshot from Nitro Kingdom" width="1280" height="720" loading="lazy"><img src="dd-shot-3.jpg" data-i18n-alt="alt_shot" alt="Screenshot from Nitro Kingdom" width="1280" height="720" loading="lazy"><img src="dd-shot-4.jpg" data-i18n-alt="alt_shot" alt="Screenshot from Nitro Kingdom" width="1280" height="720" loading="lazy"><img src="dd-shot-5.jpg" data-i18n-alt="alt_shot" alt="Screenshot from Nitro Kingdom" width="1280" height="720" loading="lazy"><img src="dd-shot-6.jpg" data-i18n-alt="alt_shot" alt="Screenshot from Nitro Kingdom" width="1280" height="720" loading="lazy"><img src="dd-shot-7.jpg" data-i18n-alt="alt_shot" alt="Screenshot from Nitro Kingdom" width="1280" height="720" loading="lazy"><img src="dd-shot-8.jpg" data-i18n-alt="alt_shot" alt="Screenshot from Nitro Kingdom" width="1280" height="720" loading="lazy"></div>
+  </div>
+</section>
+<section class="band alt sale" id="price">
+  <div class="wrap">
+    <div class="ed"><img class="ed-box" src="nitro-kingdom-box3d.webp" data-i18n-alt="alt_box" alt="Nitro Kingdom box" width="622" height="958" loading="lazy"><img class="ed-cart" src="nitro-kingdom-cart3d.webp" data-i18n-alt="alt_cart" alt="Nitro Kingdom cartridge" width="694" height="450" loading="lazy"><span class="ptag" role="img" data-i18n-aria="a_tag" aria-label="Only $1">$1</span></div>
+    <div>
+      <p class="kicker" data-i18n="sale_k">Free to play</p>
+      <h2 class="sech" data-i18n="sale_h">Free to play. Just $1 for the full game.</h2>
+      <p class="sp" data-i18n="sale_p">Remember the retro game shop down the street? Shelves packed with big plastic boxes, and you standing there holding one, hoping it's the one. Now imagine walking it to the counter and paying just one dollar. That's our deal: download it free, enjoy a real free edition, and if you love it, unlock the whole game once for $1. No ads, no subscriptions, and nothing else to buy, ever.</p>
+      <ul class="spills"><li data-i18n="sale_1">Free download</li><li data-i18n="sale_2">Full game: $1, once</li><li data-i18n="sale_3">Never any ads</li></ul>
+    </div>
+    <div class="gpcta"><span class="gpbig soon" role="img" data-i18n-aria="a_soon" aria-label="Coming soon to Google Play"><svg viewBox="0 0 28 30" aria-hidden="true"><path d="M2 1 L16 15 L2 29z" fill="#00d26a"/><path d="M2 1 L21 11.5 L16 15z" fill="#ffd400"/><path d="M2 29 L21 18.5 L16 15z" fill="#ff3d57"/><path d="M21 11.5 L27 15 L21 18.5 L16 15z" fill="#3b9cff"/></svg><span><small data-i18n="cta_soon">COMING SOON TO</small><b>Google Play</b></span></span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> PumpkinBit Studios · <span data-i18n="ft">Haifa, Israel</span></span>
+    <span><a href="index.html">pumpkinbitstudios.com</a> · <a href="nitro-kingdom-privacy.html" data-i18n="priv">Privacy</a> · <a href="https://ko-fi.com/saar2192" rel="noopener">Ko-fi</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const I18N = {"he": {"priv": "פרטיות", "bb_price": "חינם", "bb": "חינם להורדה. דולר אחד בלבד פותח את המשחק המלא, פעם אחת.", "sale_k": "חינם לשחק", "sale_h": "חינם לשחק. רק דולר אחד למשחק המלא.", "sale_p": "זוכרים את חנות משחקי הרטרו בשכונה? מדפים מלאים בקופסאות פלסטיק גדולות, ואתם עומדים עם אחת ביד ומקווים שזאת הנכונה. עכשיו דמיינו שאתם ניגשים איתה לקופה ומשלמים דולר אחד בלבד. זאת העסקה שלנו: מורידים בחינם, נהנים מגרסה חינמית אמיתית, ואם התאהבתם, פותחים את המשחק המלא פעם אחת בדולר. בלי פרסומות, בלי מנויים, ושום דבר נוסף לקנות, אף פעם.", "sale_1": "הורדה בחינם", "sale_2": "המשחק המלא: דולר אחד, פעם אחת", "sale_3": "בלי פרסומות, אף פעם", "cta_soon": "בקרוב ב־", "a_tag": "רק דולר אחד", "shots_h": "מבט לתוך המשחק", "n0": "כל המשחקים", "n2": "מחיר", "a_soon": "בקרוב בגוגל פליי", "tr_hint": "לחצו כדי לנגן את הטריילר", "a_play": "נגן טריילר", "a_home": "פאמפקין־ביט סטודיוס, דף הבית", "a_main": "ראשי", "ft": "חיפה, ישראל", "soon": "COMING SOON", "n1": "טריילר", "doc_title": "Nitro Kingdom – מרוצי קרבות פנטזיה לאנדרואיד", "genre": "מרוצי קרבות בעולם פנטזיה", "slogan": "דריפט, ירייה, נגיחה, ניצחון. לא בהכרח בסדר הזה.", "desc": "אביר על סוס מלחמה מברזל, גובלין על טיל וקוסמת בקדרה דוהרת נעמדים על קו הזינוק. שישה נהגים, קו סיום אחד, ואף אחד פה לא משחק יפה.", "f1": "מכונות ירייה, נגיחות, דריפטים וקפיצות, על מסלולים שמחזירים מלחמה", "f2": "שבעה נהגים, ולכל אחד רכב מטורף וכוח מיוחד משלו", "f3": "תשעה מסלולים בשלוש דרגות, ובסוף בוס שמרמה ועוד מתגאה בזה", "f4": "קהל שזורק קונפטי אם הוא אוהב אתכם, ועגבניות אם לא", "first_k": "פעם ראשונה בסטודיו", "first_h": "המשחק הראשון שלנו בתלת־ממד. כן, באמת!", "first_1": "עד היום כל משחק של PumpkinBit צויר בפיקסלים. הפעם לקחנו נשימה עמוקה, הדלקנו את הדלעת ובנינו עולם שלם בתלת־ממד: טירות שדוהרים סביבן, רמפות שעפים מהן, וגשרים שחוצים מעל הכביש שהייתם עליו לפני רגע.", "first_2": "מה שלא השתנה הוא הכיף. גדלנו על משחקי מרוצי הקרבות של שנות ה־90: חבר לידכם על הספה, עוד מרוץ אחד לפני השינה, וטיל בגב רגע לפני קו הסיום. בדיוק את ההרגשה הזאת אנחנו רוצים להחזיר. קל להתחיל, קשה להפסיק, ותמיד יש סיבה טובה לצחוק.", "pull": "ממד חדש. אותה שובבות ישנה.", "tr_h": "צפו בטריילר", "cast_h": "הכירו את הנהגים", "cast_s": "בחרו לכם אחד אהוב. האחרים ייקחו את זה אישית.", "c_knight": "האביר", "c_knight_p": "סוס מלחמה מברזל על גלגלים, ורומח. קודם מסתער, אחר כך חושב.", "c_wizard": "הקוסמת", "c_wizard_p": "קדרה עם מנוע וחתול שחור על מכסה המנוע. הופכת יריבים לתרנגולות.", "c_goblin": "הגובלין", "c_goblin_p": "רוכב על טיל עם שיניים. אם זה נוצץ וזה שלכם, זה כבר שלו.", "c_elf": "האלפית", "c_elf_p": "ברבור מלכותי עם מכונות ירייה מתחת לכנפיים. היא אף פעם לא מפספסת.", "c_thief": "הגנב", "c_thief_p": "תיבת האוצר גנובה, וגם המקום הראשון: הוא נקשר בחבל למי שמוביל.", "c_priest": "הכוהן", "c_priest_p": "מקדש קטן עם פעמון גדול וחיוך עוד יותר גדול. השמיים שומרים עליו.", "c_dwarf": "הגמד", "c_dwarf_p": "מקדחה, זקן וכובע סרוג. משאיר על הכביש מתנות שמתפוצצות.", "tracks_h": "תשעה מסלולים שרוצים לאכול אתכם", "tracks_s": "גרזנים מתנדנדים בטירת האבירים, יד של ענק שנוחתת על שולחן המטבח שלו, קראקן במפרץ הפיראטים, ברקים מעל טירת הסערה ולבה במכרות הגמדים. לכל מסלול סכנות משלו, קהל משלו ושיר רוק משלו.", "alt_shot": "צילום מסך מתוך Nitro Kingdom", "alt_art": "Nitro Kingdom מלמעלה: המתחרים קופצים מעל תהום במכרות הגמדים", "alt_box": "הקופסה של Nitro Kingdom", "alt_cart": "המחסנית של Nitro Kingdom", "a_tr": "הטריילר של Nitro Kingdom", "alt_key": "Nitro Kingdom: מבט מלמעלה על מכוניות שקופצות מעל מסלול הטירה", "alt_car": "נהג מתוך Nitro Kingdom", "bb2": "בלי פרסומות ובלי רכישות נוספות, אף פעם. המרוצים עובדים בלי אינטרנט."}, "ar": {"priv": "الخصوصية", "bb_price": "مجانًا", "bb": "مجانية للتحميل. دولار واحد فقط يفتح اللعبة الكاملة، مرة واحدة.", "sale_k": "مجانية للعب", "sale_h": "العب مجانًا. دولار واحد فقط للعبة الكاملة.", "sale_p": "هل تتذكر متجر ألعاب الريترو في الحي؟ رفوف مليئة بعلب بلاستيكية كبيرة، وأنت تقف ممسكًا بواحدة وتتمنى أن تكون هي المختارة. تخيّل الآن أنك تحملها إلى الصندوق وتدفع دولارًا واحدًا فقط. هذا هو عرضنا: حمّلها مجانًا، واستمتع بنسخة مجانية حقيقية، وإذا أحببتها افتح اللعبة كاملة مرة واحدة مقابل دولار. بلا إعلانات، بلا اشتراكات، ولا شيء آخر للشراء، أبدًا.", "sale_1": "تحميل مجاني", "sale_2": "اللعبة الكاملة: دولار واحد، مرة واحدة", "sale_3": "بلا إعلانات أبدًا", "cta_soon": "قريبًا على", "a_tag": "دولار واحد فقط", "shots_h": "نظرة داخل اللعبة", "n0": "كل الألعاب", "n2": "السعر", "a_soon": "قريبًا على Google Play", "tr_hint": "اضغط لتشغيل العرض الدعائي", "a_play": "تشغيل العرض الدعائي", "a_home": "الصفحة الرئيسية لبامبكين بِت ستوديوز", "a_main": "الرئيسية", "ft": "حيفا، إسرائيل", "soon": "COMING SOON", "n1": "العرض الدعائي", "doc_title": "Nitro Kingdom – سباقات قتالية خيالية لأندرويد", "genre": "سباقات قتالية في عالم خيالي", "slogan": "انجرف، أطلق، اصدم، انتصر. بأي ترتيب تشاء.", "desc": "فارس على حصان حربي من حديد، وعفريت على صاروخ، وساحرة في قدر مسرعة يصطفون عند خط البداية. ستة متسابقين، خط نهاية واحد، ولا أحد هنا يلعب بلطف.", "f1": "رشاشات وصدمات وانجراف وقفزات، على مضامير ترد الضربات", "f2": "سبعة متسابقين، لكل منهم مركبة مجنونة وحركة خاصة به", "f3": "تسعة مضامير في ثلاث درجات، ثم زعيم يغش ويتباهى بذلك", "f4": "جمهور يرمي القصاصات الملونة إن أحبك، والطماطم إن لم يحبك", "first_k": "للمرة الأولى في الاستوديو", "first_h": "أول لعبة لنا بالأبعاد الثلاثية. نعم، حقًا!", "first_1": "حتى اليوم كانت كل ألعاب PumpkinBit مرسومة بالبكسل. هذه المرة أخذنا نفسًا عميقًا وأضأنا اليقطينة وبنينا عالمًا كاملًا بثلاثة أبعاد: قلاع تتسابق حولها، ومنحدرات تطير منها، وجسور تعبر فوق الطريق الذي كنت عليه قبل لحظة.", "first_2": "أما المرح فلم يتغير. كبرنا على ألعاب السباقات القتالية في التسعينيات: صديق بجانبك على الأريكة، وسباق أخير قبل النوم، وصاروخ في ظهرك قبل خط النهاية بلحظة. هذا هو الشعور الذي نريد أن نعيده. سهلة البداية، صعبة التوقف، ودائمًا هناك سبب للضحك.", "pull": "بُعد جديد. والمشاغبة نفسها.", "tr_h": "شاهد العرض", "cast_h": "تعرّف على المتسابقين", "cast_s": "اختر المفضل لديك. الآخرون سيأخذون الأمر على محمل شخصي.", "c_knight": "الفارس", "c_knight_p": "حصان حربي من حديد على عجلات، ورمح. يهجم أولًا ويفكر لاحقًا.", "c_wizard": "الساحرة", "c_wizard_p": "قدر بمحرك وقطة سوداء في المقدمة. تحوّل الخصوم إلى دجاج.", "c_goblin": "العفريت", "c_goblin_p": "يركب صاروخًا بأسنان. إن كان لامعًا وكان لك، فهو له الآن.", "c_elf": "الجنية", "c_elf_p": "بجعة ملكية تخفي رشاشات تحت جناحيها. لا تخطئ أبدًا.", "c_thief": "اللص", "c_thief_p": "صندوق الكنز مسروق، والصدارة كذلك: يربط نفسه بحبل إلى المتقدم.", "c_priest": "الكاهن", "c_priest_p": "معبد صغير بجرس كبير وابتسامة أكبر. السماء تحميه.", "c_dwarf": "القزم", "c_dwarf_p": "مثقاب ولحية وقبعة صوفية. يترك على الطريق هدايا متفجرة.", "tracks_h": "تسعة مضامير تريد أن تأكلك", "tracks_s": "فؤوس متأرجحة في قلعة الفرسان، ويد عملاق تهبط على طاولة مطبخه، وكراكن في خليج القراصنة، وبرق فوق قلعة العاصفة، وحمم في مناجم الأقزام. لكل مضمار أخطاره وجمهوره وأغنية الروك الخاصة به.", "alt_shot": "لقطة من Nitro Kingdom", "alt_art": "Nitro Kingdom من الأعلى: المتسابقون يقفزون فوق هوة في مناجم الأقزام", "alt_box": "علبة Nitro Kingdom", "alt_cart": "خرطوشة Nitro Kingdom", "a_tr": "عرض Nitro Kingdom", "alt_key": "Nitro Kingdom: متسابقون من الأعلى يقفزون فوق مضمار القلعة", "alt_car": "متسابق من Nitro Kingdom", "bb2": "بلا إعلانات وبلا مشتريات إضافية أبدًا. السباقات تعمل دون إنترنت."}, "ru": {"priv": "Конфиденциальность", "bb_price": "БЕСПЛАТНО", "bb": "Скачайте бесплатно. Всего $1 открывает полную игру — один раз.", "sale_k": "Бесплатно", "sale_h": "Играйте бесплатно. Полная игра — всего $1.", "sale_p": "Помните магазинчик ретро-игр за углом? Полки, забитые большими пластиковыми коробками, и вы стоите с одной в руках, надеясь, что это та самая. А теперь представьте: вы несёте её на кассу и платите всего один доллар. Вот наше предложение: скачайте бесплатно, играйте в настоящую бесплатную версию, а если понравится — откройте полную игру один раз за $1. Без рекламы, без подписок, и больше ничего покупать не придётся. Никогда.", "sale_1": "Бесплатная загрузка", "sale_2": "Полная игра: $1, один раз", "sale_3": "Никакой рекламы", "cta_soon": "СКОРО В", "a_tag": "Всего $1", "shots_h": "Взгляд на игру", "n0": "Все игры", "n2": "Цена", "a_soon": "Скоро в Google Play", "tr_hint": "Нажмите, чтобы посмотреть трейлер", "a_play": "Смотреть трейлер", "a_home": "PumpkinBit Studios — главная", "a_main": "Главное меню", "ft": "Хайфа, Израиль", "soon": "COMING SOON", "n1": "Трейлер", "doc_title": "Nitro Kingdom – боевые фэнтези-гонки для Android", "genre": "Боевые гонки в мире фэнтези", "slogan": "Дрифт, огонь, таран, победа. В любом порядке.", "desc": "Рыцарь на железном боевом коне, гоблин на ракете и волшебница в мчащемся котле выходят на старт. Шесть гонщиков, один финиш, и никто здесь не играет по-честному.", "f1": "Пулемёты, тараны, дрифт и прыжки на трассах, которые дают сдачи", "f2": "Семь гонщиков, у каждого своя безумная машина и свой особый приём", "f3": "Девять трасс в трёх лигах, а потом босс, который жульничает и этим хвастается", "f4": "Зрители бросают конфетти, если вы им нравитесь, и помидоры, если нет", "first_k": "Впервые в студии", "first_h": "Наша первая игра в 3D. Да, правда!", "first_1": "До сих пор все игры PumpkinBit были нарисованы пикселями. На этот раз мы глубоко вдохнули, зажгли тыкву и построили целый трёхмерный мир: замки, вокруг которых мчишься, трамплины, с которых взлетаешь, и мосты над дорогой, по которой ты ехал минуту назад.", "first_2": "А вот веселье осталось прежним. Мы выросли на боевых гонках 90-х: друг рядом на диване, ещё один заезд перед сном и ракета в спину у самого финиша. Именно это чувство мы и хотим вернуть. Легко начать, трудно остановиться, и всегда есть над чем посмеяться.", "pull": "Новое измерение. То же старое озорство.", "tr_h": "Смотрите трейлер", "cast_h": "Знакомьтесь: гонщики", "cast_s": "Выберите любимца. Остальные обидятся.", "c_knight": "Рыцарь", "c_knight_p": "Железный боевой конь на колёсах и копьё. Сначала таранит, потом думает.", "c_wizard": "Волшебница", "c_wizard_p": "Котёл с мотором и чёрная кошка на капоте. Превращает соперников в куриц.", "c_goblin": "Гоблин", "c_goblin_p": "Ездит на зубастой ракете. Если блестит и если ваше, значит, уже его.", "c_elf": "Эльфийка", "c_elf_p": "Королевский лебедь с пулемётами под крыльями. Она никогда не промахивается.", "c_thief": "Вор", "c_thief_p": "Сундук краденый, и первое место тоже: он цепляется канатом за лидера.", "c_priest": "Жрец", "c_priest_p": "Маленький храм с большим колоколом и ещё большей улыбкой. Небеса на его стороне.", "c_dwarf": "Гном", "c_dwarf_p": "Бур, борода и вязаная шапка. Оставляет на дороге взрывные подарки.", "tracks_h": "Девять трасс, которые хотят вас съесть", "tracks_s": "Качающиеся топоры в рыцарском замке, рука великана на его кухонном столе, кракен в пиратской бухте, молнии над штормовым замком и лава в шахтах гномов. У каждой трассы свои опасности, свои зрители и своя рок-песня.", "alt_shot": "Скриншот из Nitro Kingdom", "alt_art": "Nitro Kingdom сверху: гонщики прыгают через пропасть в шахтах гномов", "alt_box": "Коробка Nitro Kingdom", "alt_cart": "Картридж Nitro Kingdom", "a_tr": "Трейлер Nitro Kingdom", "alt_key": "Nitro Kingdom: вид сверху, гонщики прыгают над трассой замка", "alt_car": "Гонщик из Nitro Kingdom", "bb2": "Никакой рекламы и никаких доплат, никогда. Гонки идут без интернета."}};
+  const nodes = [...document.querySelectorAll("[data-i18n]")], anodes = [...document.querySelectorAll("[data-i18n-aria]")];
+  nodes.forEach(n => n.dataset.en = n.textContent); anodes.forEach(n => n.dataset.enAria = n.getAttribute("aria-label"));
+  const alts = [...document.querySelectorAll("[data-i18n-alt]")];
+  alts.forEach(n => n.dataset.enAlt = n.getAttribute("alt"));
+  const docTitle = document.title;
+  const codes = {en:"EN", he:"עב", ar:"عر", ru:"РУ"};
+  const setLang = (lang, save) => {
+    if (!codes[lang]) lang = "en";
+    const d = I18N[lang] || {};
+    const pick = (k, en) => lang === "en" ? en : (d[k] || en);
+    nodes.forEach(n => n.textContent = pick(n.dataset.i18n, n.dataset.en));
+    anodes.forEach(n => n.setAttribute("aria-label", pick(n.dataset.i18nAria, n.dataset.enAria)));
+    alts.forEach(n => n.setAttribute("alt", lang === "en" ? n.dataset.enAlt : (d[n.dataset.i18nAlt] || n.dataset.enAlt)));
+    document.documentElement.lang = lang;
+    document.title = lang === "en" ? docTitle : (d.doc_title || docTitle);
+    document.documentElement.dir = (lang === "he" || lang === "ar") ? "rtl" : "ltr";
+    document.getElementById("langCur").textContent = codes[lang];
+    document.querySelectorAll(".langmenu [data-lang]").forEach(b => b.setAttribute("aria-current", b.dataset.lang === lang));
+    if (save) { try { localStorage.setItem("pb-lang", lang); } catch (e) {} }
+  };
+  let start = "";
+  try { start = localStorage.getItem("pb-lang") || ""; } catch (e) {}
+  if (!start) { const nl = (navigator.language || "en").slice(0, 2).toLowerCase(); start = nl === "iw" ? "he" : (codes[nl] ? nl : "en"); }
+  setLang(start, false);
+  const lb = document.getElementById("langBtn"), lm = document.getElementById("langMenu");
+  const openMenu = o => { lm.hidden = !o; lb.setAttribute("aria-expanded", o); };
+  lb.addEventListener("click", e => { e.stopPropagation(); openMenu(lm.hidden); });
+  lm.addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (!b) return; setLang(b.dataset.lang, true); openMenu(false); lb.focus(); });
+  document.addEventListener("click", e => { if (!lm.hidden && !e.target.closest(".lang")) openMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !lm.hidden) { openMenu(false); lb.focus(); } });
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (const w of document.querySelectorAll(".vwrap")) {
+    const v = w.querySelector("video"), b = w.querySelector(".vplay"), fade = w.querySelector(".vfade");
+    b.addEventListener("click", () => { b.remove(); if (fade) fade.remove(); v.controls = true; const h = w.nextElementSibling; if (h) h.style.visibility = "hidden"; v.play().catch(() => {}); });
+    if (v.dataset.frames) {
+      const frames = v.dataset.frames.split(","); frames.forEach(f => { const im = new Image(); im.src = f; });
+      let i = 0;
+      const t = setInterval(() => {
+        if (!v.paused || v.currentTime > 0) { clearInterval(t); return; }
+        i = (i + 1) % frames.length;
+        if (!fade || reduce) { v.poster = frames[i]; return; }
+        fade.classList.add("on");
+        setTimeout(() => { if (v.paused && v.currentTime === 0) v.poster = frames[i]; fade.classList.remove("on"); }, 480);
+      }, 3000);
+    }
+  }
+  document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
